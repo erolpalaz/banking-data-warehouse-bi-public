@@ -1,0 +1,26 @@
+EVALUATE
+SELECTCOLUMNS (
+    FILTER (
+        'Sentetik Müşteri Aktivitesi',
+        LEFT ( 'Sentetik Müşteri Aktivitesi'[Banka kaynağı], LEN ( "SYN-REC007-KPI006-" ) )
+            = "SYN-REC007-KPI006-"
+    ),
+    "bank_source", 'Sentetik Müşteri Aktivitesi'[Banka kaynağı],
+    "latest_decision", 'Sentetik Müşteri Aktivitesi'[Son karar],
+    "latest_as_of_date", 'Sentetik Müşteri Aktivitesi'[Karar tarihi],
+    "trusted_as_of_date", 'Sentetik Müşteri Aktivitesi'[Güvenilir tarih],
+    "freshness_warning", 'Sentetik Müşteri Aktivitesi'[Güncellik uyarısı],
+    "active_customer_count", [Aktif Müşteri]
+)
+ORDER BY [bank_source]
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_row_count", COUNTROWS ( 'Sentetik Müşteri Aktivitesi' ),
+        "fixture_bank_count", DISTINCTCOUNT ( 'Sentetik Müşteri Aktivitesi'[Banka kaynağı] ),
+        "multi_bank_active_customer_count", [Aktif Müşteri]
+    ),
+    LEFT ( 'Sentetik Müşteri Aktivitesi'[Banka kaynağı], LEN ( "SYN-REC007-KPI006-" ) )
+        = "SYN-REC007-KPI006-"
+)

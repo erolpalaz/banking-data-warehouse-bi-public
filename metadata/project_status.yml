@@ -1,0 +1,197 @@
+# Single source of truth for top-level project status in PROJECT_STATUS.md and README.md.
+# Run `python scripts/sync_status_docs.py` after updating this file.
+# `tests/test_status_docs_sync.py` fails automatically if migrations, dbt models/tests,
+# or rendered status blocks drift from this metadata.
+
+updated_at: "2026-12-08"
+
+stage_tr: "Geçmişsiz GitHub portföy snapshot’ı"
+stage_en: "History-free GitHub portfolio snapshot"
+
+# Verified against live disk artifacts by scripts/sync_status_docs.py --check
+latest_migration: "047_sector_trusted_observations.sql"
+dbt_model_count: 10
+dbt_singular_test_count: 26
+
+summary_tr: >-
+  11 boyut (para birimi, sentetik tarih, kanal, işlem türü, ürün, şube, müşteri, hesap, kredi,
+  kalite kuralı ve gösterge tanımı), 7 fact tablosu (`fact_fx_rate_daily`, `fact_account_balance_daily`,
+  `fact_transaction`, `fact_loan_snapshot_monthly`, `fact_loan_payment_allocation`,
+  `fact_external_indicator_observation`, `fact_data_quality_result`), 10 dbt KPI görünümü
+  (`KPI-001`–`KPI-010`), staging–fact (`REC-002`–`REC-005`) ile 10/10 fact–mart (`REC-006`)
+  mutabakatları tamamlandı. Altı sentetik mart için çapraz kaynak yayın kararı ve son güvenilir
+  sürüm bağlantısı var (sektör, kanal benimseme, müşteri aktivitesi, kredi portföyü kalitesi,
+  yönetici KPI ve şube performansının finansal kısmı). Şube yayını bloke olduğunda KPI-010,
+  engelleyici kalite sonucunu göstermeye devam eder. Power BI proje dosyaları yönetici yayın durumunu kaynak çifti düzeyinde rapora bağlar.
+  REC-007 yayın durumu için iki sentetik satır açık Power BI Desktop modelinde SQL ve DAX arasında
+  altı alanın tamamında eşleşti. Desktop yenilemesi ve iki görsel satır kullanıcı tarafından doğrulandı.
+  KPI-001 Toplam Mevduat son güvenilir bakiye snapshot'ına bağlı. İki sentetik senaryoda Desktop
+  tablosu ve SQL/DAX mutabakatı ilk blokta boş tutarı, sonraki blokta 125,10 TRY tutarını doğruladı.
+  KPI-002 Brüt Kredi Bakiyesi son güvenilir ay sonu kredi snapshot'ına bağlı. İzole SQL ve
+  yenilenen Desktop modeli iki sentetik satırın beş alanında eşleşti. Rapor tablosu ilk blokta
+  boş tutarı ve sonraki blokta 275,25 TRY tutarını gösterdi.
+  KPI-003 Kredi/Mevduat Oranı aynı kaynak çifti ve güvenilir ay sonunun iki tutarını kullanır.
+  Yenilenen Desktop modeli ve izole SQL altı sentetik senaryoda eşleşti. Sonraki blokta
+  rapor %137,63 gösterdi. İlk blokta, eksik tutarda, ay sonu uyuşmazlığında ve sıfır mevduatta oran boş.
+  KPI-004 PAR30, son güvenilir ay sonu kredi snapshot'ındaki en az 30 gün gecikmiş aktif,
+  terkin edilmemiş kredilerin kalan anaparasını brüt kredi bakiyesine böler.
+  İzole SQL ve yenilenen Desktop DAX motoru üç sentetik senaryoda eşleşti. İlk blokta oran boş,
+  31 Ekim 2025 için %0 ve 30 Kasım 2025 için %25 görüldü.
+  KPI-005 NPL, son güvenilir ay sonu kredi snapshot'ındaki en az 90 gün gecikmiş aktif,
+  terkin edilmemiş kredilerin kalan anaparasını aynı portföyün brüt kredi bakiyesine böler.
+  İzole SQL ve yenilenen Desktop DAX motoru üç sentetik senaryoda eşleşti.
+  İlk blokta oran boş, güvenilir ekim portföyünde %0 ve kasım portföyünde %25 görüldü.
+  KPI-006 Aktif Müşteri, banka kaynağı başına güvenilir işlem yüküne kadar olan kayıtları kullanır.
+  Güvenilir tarih dahil son 30 takvim günündeki uygun ve o tarihe kadar ters çevrilmemiş işlemlerin tekil müşterilerini sayar.
+  İzole SQL ve yenilenen Power BI Desktop üç sentetik satırda eşleşti. İlk blok boş,
+  sonraki blokta önceki güvenilir değer 1, güvenilir işlem penceresinde uygun müşteri kalmadığında değer 0.
+  KPI-007 Dijital İşlem Oranı, güvenilir kanal yayınının ay başından güvenilir tarihe kadarki
+  uygun dijital işlemlerini tüm uygun işlemlere böler. Güvenilir tarihe kadar terslenen işlemler çıkarılır.
+  İzole SQL ve yenilenen Desktop DAX dört sentetik satırda eşleşti. Kanal benimseme raporu ilk blokta
+  boş, önceki güvenilir yayında %50, yalnızca dijital olmayan işlemde %0 ve sıfır paydada boş oran gösterdi.
+
+  KPI-008 Aylık Bakiye Büyümesi, aynı banka ve kur kaynağının güvenilir cari ay sonunu ve
+  hemen önceki takvim ay sonunu ayrı mevduat ve kredi serilerinde karşılaştırır.
+  İzole SQL ve yenilenen Power BI Desktop yedi sentetik satırda ve 91 alanda eşleşti.
+  Sonraki blokta mevduat büyümesi %50, kredi büyümesi %25. Önceki bakiye eksik veya sıfırsa oran boş.
+
+  KPI-009 İşlem Adedi ve Tutarı, Kanal Benimseme raporunda güvenilir ay başından güvenilir tarihe
+  kadar uygun, terslenmemiş işlemlerin adedini ve fact üzerindeki brüt TRY tutarlarının toplamını gösterir.
+  İzole SQL ve yenilenen Power BI Desktop beş sentetik satırda ve 40 alanda eşleşti.
+  İlk blokta iki ölçü boş, sonraki blokta önceki değerler korunur ve uygun işlem bulunmayan güvenilir yayında ikisi sıfırdır.
+
+  KPI-010 Veri Kalite Skoru, ayrı sentetik Veri Kalitesi sayfasında koşu ve veri seti başına
+  dbt ağırlıklı skorunu, kural kararını ve varsa engelleyici kuralları gösterir.
+  İzole SQL ve yenilenen Power BI Desktop beş sentetik koşuda ve 50 alanda eşleşti.
+  Aynı %99,30 skorla hem BLOCKED hem WARN görüldü. Değerlendirme yoksa skor ve karar boş kaldı.
+  KPI-010 ilk tam entegrasyonu 160/161 ve test düzeltmesinden sonraki odaklı koşu 1/1 sonuçlandı.
+  KPI-010 kapanışında referans alınan hatasız tam entegrasyon kaydı KPI-009'a aitti.
+
+  Sentetik Şube Performansı sayfası, banka ve kur kaynağı çifti için son güvenilir finansal
+  ay sonunun şube bazlı mevduat ve brüt kredi bakiyesini, son karar tarihini ve güncellik uyarısını gösterir.
+  İzole SQL ve yenilenen Power BI Desktop üç sentetik satırda ve 33 alanda eşleşti.
+  İlk blokta tutarlar boş, sonraki blokta 30 Kasım 2025 değerleri korundu. Çoklu kur kaynağı
+  toplamları boş kaldı. Finansal veri uyarısı, güvenilir girdideki uyuşmazlığı şubede ölçü
+  bulunmadığı durumdan ayırır.
+  İzole entegrasyonda 161 test, ilk koşu ve iki odaklı tekrarın toplamında geçti. dbt 87/87 geçti.
+
+  Sentetik Kredi Portföyü Kalitesi sayfası, banka ve kur kaynağı çifti başına son karar ile
+  güvenilir portföy ay sonunu ayrı gösterir. Brüt kredi bakiyesi, PAR30 ve NPL güvenilir kredi
+  yükünden gelir. Son karar bloke ise güncellik uyarısı gösterilir.
+  İzole SQL ve yenilenen Power BI Desktop üç sentetik satırda ve 42 alanda eşleşti.
+  İlk blokta ölçüler boş kaldı. Sonraki blokta kasım ay sonu değerleri korundu ve NPL %25 görüldü.
+
+  Sentetik Sektör Karşılaştırması sayfası, makro ve sektör kaynağı çifti başına son kararı,
+  güncellik uyarısını ve son PASS/WARN kararının sabitlediği gözlem revizyonlarını gösterir.
+  İzole SQL ve yenilenen Power BI Desktop üç sentetik satırda ve 51 alanda eşleşti.
+  Sonraki blokta makro 5,25 ve sektör 3,75 değerleri korundu. Bloke sektör revizyonu dışarıda kaldı.
+
+  Geçmişsiz teslim adayı 260 kaynak dosyası içerir. Çevrimdışı koşuda 84 test geçti ve 77 veritabanı testi
+  atlandı. Mevcut izole postgres-test hizmetiyle ayrı aday kopyasında dbt 87/87 ve 14 REC-007 hazırlık
+  komutu geçti. Yenilenen Desktop 14 DAX sorgusunu çalıştırdı. Yönetici yayın durumu ve sektör
+  sonuçları izole SQL ile 5 satırda 63 alanda eşleşti.
+
+summary_en: >-
+  Completed 11 dimensions (currency, synthetic date, channel, transaction type, product, branch,
+  customer, account, loan, data-quality rule and indicator definition), 7 fact tables
+  (`fact_fx_rate_daily`, `fact_account_balance_daily`, `fact_transaction`,
+  `fact_loan_snapshot_monthly`, `fact_loan_payment_allocation`,
+  `fact_external_indicator_observation`, `fact_data_quality_result`), 10 dbt KPI views
+  (`KPI-001`–`KPI-010`), staging-to-fact (`REC-002`–`REC-005`) and 10/10 fact-to-mart (`REC-006`)
+  reconciliations. Cross-source publication decisions and trusted-pointer views cover six synthetic
+  marts (sector, channel adoption, customer activity, loan portfolio quality, executive KPI,
+  and the financial portion of branch performance). KPI-010 continues to show the blocking
+  quality result when branch publication is blocked. The Power BI project maps executive publication status to a report table by source pair.
+  Both synthetic REC-007 publication status rows matched across all six fields between SQL and DAX
+  in the open Power BI Desktop model. The user confirmed the Desktop refresh and both report rows.
+  KPI-001 Total Deposits uses the last trusted balance snapshot. The Desktop report and SQL/DAX
+  reconciliation verified a blank on the first block and 125.10 TRY retained on a later block.
+  KPI-002 Gross Loan Balance uses the last trusted month-end loan snapshot. Isolated SQL and
+  the refreshed Desktop model matched all five fields in both synthetic rows. The report
+  showed a blank on the first block and 275.25 TRY on a later block.
+  KPI-003 Loan-to-Deposit Ratio uses both trusted amounts for the same source pair and month-end.
+  The refreshed Desktop model matched isolated SQL for six synthetic scenarios. The report
+  showed 137.63% on a later block, with blanks for the first block, missing amounts,
+  a mismatched month-end and zero deposits.
+  KPI-004 PAR30 divides the outstanding principal of active, non-written-off loans at least
+  30 days past due by the gross loan balance from the last trusted month-end snapshot.
+  Isolated SQL and the refreshed Desktop DAX engine matched across three synthetic scenarios.
+  The first block remained blank. The trusted October and November 2025 portfolios showed 0% and 25%.
+  KPI-005 NPL divides the outstanding principal of active, non-written-off loans at least
+  90 days past due by gross loan balance from the same trusted month-end portfolio.
+  Isolated SQL and refreshed Desktop DAX matched for three synthetic scenarios: blank on the
+  first block, 0% for the trusted October portfolio and 25% for the trusted November portfolio.
+  KPI-006 Active Customers counts distinct customers with eligible, unreversed transactions
+  in the inclusive 30-day window, using history through the trusted transaction load for each bank source.
+  Isolated SQL and refreshed Power BI Desktop matched three synthetic rows: blank on the first
+  block, one customer retained on a later block, and zero when the trusted window had no eligible customers.
+  KPI-007 Digital Transaction Ratio divides eligible digital transactions by all eligible transactions
+  from the start of the trusted publication month through its as-of date. Transactions reversed by that date are excluded.
+  Isolated SQL and refreshed Desktop DAX matched four synthetic rows. The channel adoption report displayed
+  a blank on the first block, 50% from the retained publication, 0% with only non-digital activity and a blank with a zero denominator.
+
+  KPI-008 Monthly Balance Growth compares trusted balances for consecutive calendar month-ends
+  in separate deposit and loan series for the same bank and FX source pair.
+  Isolated SQL and refreshed Power BI Desktop matched all 91 fields across seven synthetic rows.
+  A later block retained 50% deposit growth and 25% loan growth. A missing or zero prior balance leaves the growth rate blank.
+
+  KPI-009 Transaction Count and Amount shows the count and gross TRY amount of eligible, unreversed
+  transactions from the start of the trusted publication month through its as-of date in the Channel Adoption report.
+  Isolated SQL and refreshed Power BI Desktop matched across five synthetic rows and 40 fields.
+  Both measures are blank on a first block, retain the previous trusted values on a later block, and show zero when a trusted publication has no eligible transactions.
+
+  KPI-010 Data Quality Score shows the weighted dbt score, rule outcome and any blocking rule codes
+  by pipeline run and dataset on a dedicated synthetic Data Quality page.
+  Isolated SQL and refreshed Power BI Desktop matched across five synthetic runs and 50 fields.
+  Both BLOCKED and WARN occurred at 99.30%. The score and outcome were blank for an unevaluated run.
+  The first KPI-010 integration run passed 160 of 161 tests. The corrected test passed on its focused rerun.
+  The KPI-010 close cited the fully passing integration run from KPI-009.
+
+  The synthetic Branch Performance page shows branch-level deposits and gross loan balances
+  from the last trusted financial month-end, the latest decision date, and the freshness warning for each source pair.
+  Isolated SQL and refreshed Power BI Desktop matched across three synthetic rows and 33 fields.
+  Financial values were blank on the first block. A later block retained the November 30, 2025 values.
+  Totals across FX sources remained blank. A financial data warning distinguishes a mismatch in the
+  trusted inputs from a branch with no balance for a measure.
+  All 161 isolated integration tests passed across the initial run and two focused reruns. dbt passed 87/87.
+
+  The synthetic Loan Portfolio Quality page shows the latest decision and the trusted portfolio
+  month-end separately for each bank and FX pair. Gross loan balance, PAR30 and NPL use the
+  trusted loan load. A blocked latest decision triggers a freshness warning.
+  Isolated SQL and refreshed Power BI Desktop matched across three synthetic rows and 42 fields.
+  The first block left the measures blank. A later block retained the November close and its 25% NPL ratio.
+
+  The synthetic Sector Benchmark page shows the latest decision, freshness warning and the
+  observation revisions pinned to the last PASS/WARN decision for each macro and sector source pair.
+  Isolated SQL and refreshed Power BI Desktop matched across three synthetic rows and 51 fields.
+  The later block retained the macro value of 5.25 and the sector value of 3.75. The blocked sector revision was excluded.
+
+  The history-free release candidate contains 260 source files. Offline verification passed 84 tests
+  and skipped 77 database tests. A separate reproduction copy passed 87 dbt tests and 14 REC-007
+  fixture commands against the existing isolated postgres-test service. The refreshed Desktop model
+  ran all 14 DAX queries. The executive publication status and sector results matched isolated SQL
+  across 5 rows and 63 fields.
+
+next_step_tr: >-
+  Portföy snapshot’ının temiz bir kurulumda yeniden üretimini doğrula ve Power BI sayfalarının
+  sentetik sonuçlarını belgelemek için örnek ekran görüntüleri hazırla.
+
+next_step_en: >-
+  Verify reproducibility from a clean setup and capture example Power BI screenshots
+  that document synthetic results.
+
+verification:
+  recorded_date: "2026-12-07"
+  recorded_migration: "047_sector_trusted_observations.sql"
+  integration_passed: 161
+  integration_skipped: 0
+  dbt_models_built: 10
+  dbt_data_tests_passed: 87
+  rehearsal_181d_note_tr: >-
+    WF-1 181 günlük kullanıcı provası (15 kaynak, 1.815 snapshot, 368.369 kabul, 0 karantina,
+    replay'de 0 yeni raw/boyut satırı ve 7 as-of sorgusunda 0 yetim/çoklu eşleşme) önceki kanıt
+    olarak korunur; son dilimlerde yeniden başlatılmadı.
+  rehearsal_181d_note_en: >-
+    The user-run 181-day WF-1 rehearsal (15 synthetic sources, 1,815 snapshots, 368,369 accepted
+    rows, zero quarantined, zero new raw/dimension rows on replay, zero missing/ambiguous matches
+    across seven as-of queries) remains historical evidence and was not re-run for the latest slices.

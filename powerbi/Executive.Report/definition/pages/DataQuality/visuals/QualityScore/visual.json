@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "QualityScore",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 1400,
+    "height": 360,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "showAll": true,
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Kaynak sistemi"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Kaynak sistemi",
+              "nativeQueryRef": "Kaynak sistemi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Veri seti"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Veri seti",
+              "nativeQueryRef": "Veri seti"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Çekim tarihi"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Çekim tarihi",
+              "nativeQueryRef": "Çekim tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Revizyon"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Revizyon",
+              "nativeQueryRef": "Revizyon"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Kural kararı"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Kural kararı",
+              "nativeQueryRef": "Kural kararı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Engelleyici kurallar"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Engelleyici kurallar",
+              "nativeQueryRef": "Engelleyici kurallar"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Veri Kalite Skoru"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Veri Kalite Skoru",
+              "nativeQueryRef": "Veri Kalite Skoru"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Değerlendirilen kural adedi"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Değerlendirilen kural adedi",
+              "nativeQueryRef": "Değerlendirilen kural adedi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Değerlendirilen ağırlık"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Değerlendirilen ağırlık",
+              "nativeQueryRef": "Değerlendirilen ağırlık"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Veri Kalitesi"
+                    }
+                  },
+                  "Property": "Koşu kimliği"
+                }
+              },
+              "queryRef": "Sentetik Veri Kalitesi.Koşu kimliği",
+              "nativeQueryRef": "Koşu kimliği"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

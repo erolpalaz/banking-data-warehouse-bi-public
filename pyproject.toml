@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "banking-warehouse"
+version = "0.2.0"
+description = "Auditable synthetic banking warehouse portfolio"
+requires-python = ">=3.11"
+dependencies = ["psycopg[binary]==3.3.6", "PyYAML==6.0.3", "python-dotenv==1.2.4"]
+
+[project.scripts]
+banking-dw = "banking_dw.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

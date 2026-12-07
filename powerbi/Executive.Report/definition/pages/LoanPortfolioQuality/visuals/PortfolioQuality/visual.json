@@ -1,0 +1,220 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "PortfolioQuality",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 1700,
+    "height": 360,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "showAll": true,
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Banka kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Banka kaynağı",
+              "nativeQueryRef": "Banka kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Kur kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Kur kaynağı",
+              "nativeQueryRef": "Kur kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Son karar"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Son karar",
+              "nativeQueryRef": "Son karar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Karar tarihi"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Karar tarihi",
+              "nativeQueryRef": "Karar tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Güncellik uyarısı"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Güncellik uyarısı",
+              "nativeQueryRef": "Güncellik uyarısı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Güvenilir karar"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Güvenilir karar",
+              "nativeQueryRef": "Güvenilir karar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Güvenilir karar tarihi"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Güvenilir karar tarihi",
+              "nativeQueryRef": "Güvenilir karar tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Portföy ay sonu"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Portföy ay sonu",
+              "nativeQueryRef": "Portföy ay sonu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Portföy veri uyarısı"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Portföy veri uyarısı",
+              "nativeQueryRef": "Portföy veri uyarısı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Portföy brüt kredi bakiyesi (TRY)"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Portföy brüt kredi bakiyesi (TRY)",
+              "nativeQueryRef": "Portföy brüt kredi bakiyesi (TRY)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Portföy PAR30 bakiyesi (TRY)"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Portföy PAR30 bakiyesi (TRY)",
+              "nativeQueryRef": "Portföy PAR30 bakiyesi (TRY)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Portföy NPL bakiyesi (TRY)"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Portföy NPL bakiyesi (TRY)",
+              "nativeQueryRef": "Portföy NPL bakiyesi (TRY)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Portföy PAR30 oranı"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Portföy PAR30 oranı",
+              "nativeQueryRef": "Portföy PAR30 oranı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kredi Portföyü Kalitesi"
+                    }
+                  },
+                  "Property": "Portföy NPL oranı"
+                }
+              },
+              "queryRef": "Sentetik Kredi Portföyü Kalitesi.Portföy NPL oranı",
+              "nativeQueryRef": "Portföy NPL oranı"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

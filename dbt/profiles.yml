@@ -1,0 +1,12 @@
+banking_dw:
+  target: test
+  outputs:
+    test:
+      type: postgres
+      host: "{{ env_var('BANKING_DBT_HOST') }}"
+      port: "{{ env_var('BANKING_DBT_PORT') | int }}"
+      dbname: "{{ env_var('BANKING_DBT_DATABASE') }}"
+      user: "{{ env_var('BANKING_DBT_USER') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_BANKING_TEST_PASSWORD') }}"
+      schema: analytics_test
+      threads: 1

@@ -1,0 +1,29 @@
+EVALUATE
+CALCULATETABLE (
+    SELECTCOLUMNS (
+        'Sentetik Şube Performansı',
+        "bank_source", 'Sentetik Şube Performansı'[Banka kaynağı],
+        "fx_source", 'Sentetik Şube Performansı'[Kur kaynağı],
+        "latest_decision", 'Sentetik Şube Performansı'[Son karar],
+        "latest_as_of_date", 'Sentetik Şube Performansı'[Karar tarihi],
+        "freshness_warning", 'Sentetik Şube Performansı'[Güncellik uyarısı],
+        "financial_month_end", 'Sentetik Şube Performansı'[Güvenilir ay sonu],
+        "branch_code", 'Sentetik Şube Performansı'[Şube kodu],
+        "region_code", 'Sentetik Şube Performansı'[Bölge],
+        "total_deposits_try", [Şube mevduatı (TRY)],
+        "gross_loan_balance_try", [Şube brüt kredi bakiyesi (TRY)],
+        "financial_data_warning", 'Sentetik Şube Performansı'[Finansal veri uyarısı]
+    ),
+    'Sentetik Şube Performansı'[Banka kaynağı] = "SYN-REC007-BRANCH"
+)
+ORDER BY [bank_source], [fx_source], [branch_code]
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_fx_sources", DISTINCTCOUNT ( 'Sentetik Şube Performansı'[Kur kaynağı] ),
+        "total_deposits_try", [Şube mevduatı (TRY)],
+        "gross_loan_balance_try", [Şube brüt kredi bakiyesi (TRY)]
+    ),
+    'Sentetik Şube Performansı'[Banka kaynağı] = "SYN-REC007-BRANCH"
+)

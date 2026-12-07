@@ -1,0 +1,262 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "TrustedObservations",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 2000,
+    "height": 360,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "showAll": true,
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Makro kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Makro kaynağı",
+              "nativeQueryRef": "Makro kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Sektör kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Sektör kaynağı",
+              "nativeQueryRef": "Sektör kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Son karar"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Son karar",
+              "nativeQueryRef": "Son karar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Karar tarihi"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Karar tarihi",
+              "nativeQueryRef": "Karar tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Güncellik uyarısı"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Güncellik uyarısı",
+              "nativeQueryRef": "Güncellik uyarısı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Güvenilir karar"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Güvenilir karar",
+              "nativeQueryRef": "Güvenilir karar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Güvenilir karar tarihi"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Güvenilir karar tarihi",
+              "nativeQueryRef": "Güvenilir karar tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Gösterge veri uyarısı"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Gösterge veri uyarısı",
+              "nativeQueryRef": "Gösterge veri uyarısı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Veri seti"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Veri seti",
+              "nativeQueryRef": "Veri seti"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Güvenilir çekim tarihi"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Güvenilir çekim tarihi",
+              "nativeQueryRef": "Güvenilir çekim tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Gösterge kodu"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Gösterge kodu",
+              "nativeQueryRef": "Gösterge kodu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Gösterge"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Gösterge",
+              "nativeQueryRef": "Gösterge"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Gözlem tarihi"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Gözlem tarihi",
+              "nativeQueryRef": "Gözlem tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Gözlem revizyonu"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Gözlem revizyonu",
+              "nativeQueryRef": "Gözlem revizyonu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Kaynak yayın tarihi"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Kaynak yayın tarihi",
+              "nativeQueryRef": "Kaynak yayın tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Birim"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Birim",
+              "nativeQueryRef": "Birim"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Sektör Karşılaştırması"
+                    }
+                  },
+                  "Property": "Gösterge değeri"
+                }
+              },
+              "queryRef": "Sentetik Sektör Karşılaştırması.Gösterge değeri",
+              "nativeQueryRef": "Gösterge değeri"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

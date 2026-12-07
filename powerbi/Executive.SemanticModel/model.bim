@@ -1,0 +1,950 @@
+{
+  "name": "Executive",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "tr-TR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Sentetik Yönetici Yayını",
+        "columns": [
+          {
+            "name": "Banka kaynağı",
+            "dataType": "string",
+            "sourceColumn": "bank_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kur kaynağı",
+            "dataType": "string",
+            "sourceColumn": "fx_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Son karar",
+            "dataType": "string",
+            "sourceColumn": "latest_decision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Karar tarihi",
+            "dataType": "dateTime",
+            "sourceColumn": "latest_as_of_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Güvenilir tarih",
+            "dataType": "dateTime",
+            "sourceColumn": "trusted_as_of_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Güncellik uyarısı",
+            "dataType": "boolean",
+            "sourceColumn": "freshness_warning",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir mevduat tutarı",
+            "dataType": "double",
+            "sourceColumn": "total_deposits_try",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir brüt kredi bakiyesi",
+            "dataType": "double",
+            "sourceColumn": "gross_loan_balance_try",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir PAR30 bakiyesi",
+            "dataType": "double",
+            "sourceColumn": "par30_balance_try",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir NPL bakiyesi",
+            "dataType": "double",
+            "sourceColumn": "npl_balance_try",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Önceki güvenilir tarih",
+            "dataType": "dateTime",
+            "sourceColumn": "previous_trusted_as_of_date",
+            "isHidden": true,
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Önceki güvenilir mevduat",
+            "dataType": "double",
+            "sourceColumn": "previous_deposits_try",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cari büyüme kredi bakiyesi",
+            "dataType": "double",
+            "sourceColumn": "current_growth_loan_balance_try",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Önceki büyüme kredi bakiyesi",
+            "dataType": "double",
+            "sourceColumn": "previous_growth_loan_balance_try",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Toplam Mevduat (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Yönetici Yayını'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Yönetici Yayını'[Güvenilir mevduat tutarı] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Brüt Kredi Bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Yönetici Yayını'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Yönetici Yayını'[Güvenilir brüt kredi bakiyesi] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Kredi/Mevduat Oranı",
+            "expression": "DIVIDE ( [Brüt Kredi Bakiyesi (TRY)], [Toplam Mevduat (TRY)] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "PAR30 Bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Yönetici Yayını'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Yönetici Yayını'[Güvenilir PAR30 bakiyesi] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "PAR30 Oranı",
+            "expression": "DIVIDE ( [PAR30 Bakiyesi (TRY)], [Brüt Kredi Bakiyesi (TRY)] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NPL Bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Yönetici Yayını'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Yönetici Yayını'[Güvenilir NPL bakiyesi] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "NPL Oranı",
+            "expression": "DIVIDE ( [NPL Bakiyesi (TRY)], [Brüt Kredi Bakiyesi (TRY)] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Önceki Mevduat Bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Yönetici Yayını'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Yönetici Yayını'[Önceki güvenilir mevduat] )",
+              ")"
+            ],
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Aylık Mevduat Bakiye Değişimi (TRY)",
+            "expression": [
+              "VAR CurrentBalance = [Toplam Mevduat (TRY)]",
+              "VAR PreviousBalance = [Önceki Mevduat Bakiyesi (TRY)]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( CurrentBalance ) && NOT ISBLANK ( PreviousBalance ),",
+              "        CurrentBalance - PreviousBalance",
+              "    )"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Aylık Mevduat Büyümesi",
+            "expression": "DIVIDE ( [Aylık Mevduat Bakiye Değişimi (TRY)], [Önceki Mevduat Bakiyesi (TRY)] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Önceki Kredi Bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Yönetici Yayını'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Yönetici Yayını'[Önceki büyüme kredi bakiyesi] )",
+              ")"
+            ],
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Cari Kredi Bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Yönetici Yayını'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Yönetici Yayını'[Cari büyüme kredi bakiyesi] )",
+              ")"
+            ],
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Aylık Kredi Bakiye Değişimi (TRY)",
+            "expression": [
+              "VAR CurrentBalance = [Cari Kredi Bakiyesi (TRY)]",
+              "VAR PreviousBalance = [Önceki Kredi Bakiyesi (TRY)]",
+              "RETURN",
+              "    IF (",
+              "        NOT ISBLANK ( CurrentBalance ) && NOT ISBLANK ( PreviousBalance ),",
+              "        CurrentBalance - PreviousBalance",
+              "    )"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Aylık Kredi Büyümesi",
+            "expression": "DIVIDE ( [Aylık Kredi Bakiye Değişimi (TRY)], [Önceki Kredi Bakiyesi (TRY)] )",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sentetik Yönetici Yayını",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:55432\", \"banking_dw_test\"),",
+                "    TrustedKPIs = Source{[Schema=\"audit\", Item=\"executive_trusted_kpis\"]}[Data]",
+                "in Table.SelectColumns(TrustedKPIs, {\"bank_source\", \"fx_source\", \"latest_decision\", \"latest_as_of_date\", \"trusted_as_of_date\", \"freshness_warning\", \"total_deposits_try\", \"gross_loan_balance_try\", \"par30_balance_try\", \"npl_balance_try\", \"previous_trusted_as_of_date\", \"previous_deposits_try\", \"current_growth_loan_balance_try\", \"previous_growth_loan_balance_try\"})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sentetik Müşteri Aktivitesi",
+        "columns": [
+          {
+            "name": "Banka kaynağı",
+            "dataType": "string",
+            "sourceColumn": "bank_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Son karar",
+            "dataType": "string",
+            "sourceColumn": "latest_decision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Karar tarihi",
+            "dataType": "dateTime",
+            "sourceColumn": "latest_as_of_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Güvenilir tarih",
+            "dataType": "dateTime",
+            "sourceColumn": "trusted_as_of_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Güncellik uyarısı",
+            "dataType": "boolean",
+            "sourceColumn": "freshness_warning",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir aktif müşteri sayısı",
+            "dataType": "int64",
+            "sourceColumn": "active_customer_count",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Aktif Müşteri",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Müşteri Aktivitesi'[Banka kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Müşteri Aktivitesi'[Güvenilir aktif müşteri sayısı] )",
+              ")"
+            ],
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sentetik Müşteri Aktivitesi",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:55432\", \"banking_dw_test\"),",
+                "    TrustedActivity = Source{[Schema=\"audit\", Item=\"customer_activity_trusted_kpi\"]}[Data]",
+                "in Table.SelectColumns(TrustedActivity, {\"bank_source\", \"latest_decision\", \"latest_as_of_date\", \"trusted_as_of_date\", \"freshness_warning\", \"active_customer_count\"})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sentetik Kanal Benimseme",
+        "columns": [
+          {
+            "name": "Banka kaynağı",
+            "dataType": "string",
+            "sourceColumn": "bank_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kur kaynağı",
+            "dataType": "string",
+            "sourceColumn": "fx_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Son karar",
+            "dataType": "string",
+            "sourceColumn": "latest_decision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Karar tarihi",
+            "dataType": "dateTime",
+            "sourceColumn": "latest_as_of_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Güvenilir tarih",
+            "dataType": "dateTime",
+            "sourceColumn": "trusted_as_of_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Güncellik uyarısı",
+            "dataType": "boolean",
+            "sourceColumn": "freshness_warning",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir uygun dijital işlem sayısı",
+            "dataType": "int64",
+            "sourceColumn": "digital_transaction_count",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir toplam uygun işlem sayısı",
+            "dataType": "int64",
+            "sourceColumn": "eligible_transaction_count",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir uygun işlem tutarı",
+            "dataType": "double",
+            "sourceColumn": "eligible_transaction_amount_try",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Uygun Dijital İşlem",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Kanal Benimseme'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Kanal Benimseme'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Kanal Benimseme'[Güvenilir uygun dijital işlem sayısı] )",
+              ")"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Toplam Uygun İşlem",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Kanal Benimseme'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Kanal Benimseme'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Kanal Benimseme'[Güvenilir toplam uygun işlem sayısı] )",
+              ")"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Dijital İşlem Oranı",
+            "expression": "DIVIDE ( [Uygun Dijital İşlem], [Toplam Uygun İşlem] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Toplam Uygun İşlem Tutarı (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Kanal Benimseme'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Kanal Benimseme'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Kanal Benimseme'[Güvenilir uygun işlem tutarı] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sentetik Kanal Benimseme",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:55432\", \"banking_dw_test\"),",
+                "    TrustedChannel = Source{[Schema=\"audit\", Item=\"channel_trusted_kpi\"]}[Data]",
+                "in Table.SelectColumns(TrustedChannel, {\"bank_source\", \"fx_source\", \"latest_decision\", \"latest_as_of_date\", \"trusted_as_of_date\", \"freshness_warning\", \"digital_transaction_count\", \"eligible_transaction_count\", \"eligible_transaction_amount_try\"})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sentetik Veri Kalitesi",
+        "columns": [
+          {
+            "name": "Kaynak sistemi",
+            "dataType": "string",
+            "sourceColumn": "source_system",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Veri seti",
+            "dataType": "string",
+            "sourceColumn": "dataset_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Çekim tarihi",
+            "dataType": "dateTime",
+            "sourceColumn": "source_extract_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Revizyon",
+            "dataType": "int64",
+            "sourceColumn": "revision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Koşu kimliği",
+            "dataType": "string",
+            "sourceColumn": "pipeline_run_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Değerlendirilen kural adedi",
+            "dataType": "int64",
+            "sourceColumn": "evaluated_rule_count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Değerlendirilen ağırlık",
+            "dataType": "int64",
+            "sourceColumn": "evaluated_weight",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kural kararı",
+            "dataType": "string",
+            "sourceColumn": "publish_decision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Engelleyici kurallar",
+            "dataType": "string",
+            "sourceColumn": "blocking_rule_codes_text",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ağırlıklı geçme yüzdesi",
+            "dataType": "double",
+            "sourceColumn": "quality_score_pct",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Veri Kalite Skoru",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Veri Kalitesi'[Koşu kimliği] ),",
+              "    DIVIDE ( SELECTEDVALUE ( 'Sentetik Veri Kalitesi'[Ağırlıklı geçme yüzdesi] ), 100 )",
+              ")"
+            ],
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sentetik Veri Kalitesi",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(\"localhost:55432\", \"banking_dw_test\"),",
+                "    QualityScore = Source{[Schema=\"analytics_test\", Item=\"kpi_010_data_quality_score\"]}[Data]",
+                "in Table.SelectColumns(QualityScore, {\"source_system\", \"dataset_code\", \"source_extract_date\", \"revision\", \"pipeline_run_key\", \"evaluated_rule_count\", \"evaluated_weight\", \"quality_score_pct\", \"publish_decision\", \"blocking_rule_codes_text\"})"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sentetik Şube Performansı",
+        "columns": [
+          {
+            "name": "Banka kaynağı",
+            "dataType": "string",
+            "sourceColumn": "bank_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kur kaynağı",
+            "dataType": "string",
+            "sourceColumn": "fx_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Son karar",
+            "dataType": "string",
+            "sourceColumn": "latest_decision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Karar tarihi",
+            "dataType": "dateTime",
+            "sourceColumn": "latest_as_of_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Güncellik uyarısı",
+            "dataType": "boolean",
+            "sourceColumn": "freshness_warning",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir ay sonu",
+            "dataType": "dateTime",
+            "sourceColumn": "financial_month_end",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Şube kodu",
+            "dataType": "string",
+            "sourceColumn": "branch_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Bölge",
+            "dataType": "string",
+            "sourceColumn": "region_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_deposits_try",
+            "dataType": "double",
+            "sourceColumn": "total_deposits_try",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "gross_loan_balance_try",
+            "dataType": "double",
+            "sourceColumn": "gross_loan_balance_try",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Finansal veri uyarısı",
+            "dataType": "boolean",
+            "sourceColumn": "financial_data_warning",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Şube mevduatı (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Şube Performansı'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Şube Performansı'[Kur kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Şube Performansı'[Güvenilir ay sonu] ),",
+              "    SUM ( 'Sentetik Şube Performansı'[total_deposits_try] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Şube brüt kredi bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Şube Performansı'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Şube Performansı'[Kur kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Şube Performansı'[Güvenilir ay sonu] ),",
+              "    SUM ( 'Sentetik Şube Performansı'[gross_loan_balance_try] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sentetik Şube Performansı",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "PostgreSQL.Database(",
+                "    \"localhost:55432\",",
+                "    \"banking_dw_test\",",
+                "    [Query = \"SELECT bank_source, fx_source, latest_decision, latest_as_of_date, freshness_warning, financial_month_end, branch_code, region_code, total_deposits_try, gross_loan_balance_try, financial_data_warning FROM audit.branch_trusted_financials\"]",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sentetik Kredi Portföyü Kalitesi",
+        "columns": [
+          {
+            "name": "Banka kaynağı",
+            "dataType": "string",
+            "sourceColumn": "bank_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kur kaynağı",
+            "dataType": "string",
+            "sourceColumn": "fx_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Son karar",
+            "dataType": "string",
+            "sourceColumn": "latest_decision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Karar tarihi",
+            "dataType": "dateTime",
+            "sourceColumn": "latest_as_of_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Güncellik uyarısı",
+            "dataType": "boolean",
+            "sourceColumn": "freshness_warning",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir karar",
+            "dataType": "string",
+            "sourceColumn": "trusted_decision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir karar tarihi",
+            "dataType": "dateTime",
+            "sourceColumn": "trusted_as_of_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Portföy ay sonu",
+            "dataType": "dateTime",
+            "sourceColumn": "portfolio_month_end",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Portföy veri uyarısı",
+            "dataType": "boolean",
+            "sourceColumn": "portfolio_data_warning",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gross_loan_balance_try",
+            "dataType": "double",
+            "sourceColumn": "gross_loan_balance_try",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "par30_balance_try",
+            "dataType": "double",
+            "sourceColumn": "par30_balance_try",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "npl_balance_try",
+            "dataType": "double",
+            "sourceColumn": "npl_balance_try",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Portföy brüt kredi bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Kredi Portföyü Kalitesi'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Kredi Portföyü Kalitesi'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Kredi Portföyü Kalitesi'[gross_loan_balance_try] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Portföy PAR30 bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Kredi Portföyü Kalitesi'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Kredi Portföyü Kalitesi'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Kredi Portföyü Kalitesi'[par30_balance_try] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Portföy NPL bakiyesi (TRY)",
+            "expression": [
+              "IF (",
+              "    HASONEVALUE ( 'Sentetik Kredi Portföyü Kalitesi'[Banka kaynağı] )",
+              "        && HASONEVALUE ( 'Sentetik Kredi Portföyü Kalitesi'[Kur kaynağı] ),",
+              "    SELECTEDVALUE ( 'Sentetik Kredi Portföyü Kalitesi'[npl_balance_try] )",
+              ")"
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Portföy PAR30 oranı",
+            "expression": "DIVIDE ( [Portföy PAR30 bakiyesi (TRY)], [Portföy brüt kredi bakiyesi (TRY)] )",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Portföy NPL oranı",
+            "expression": "DIVIDE ( [Portföy NPL bakiyesi (TRY)], [Portföy brüt kredi bakiyesi (TRY)] )",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sentetik Kredi Portföyü Kalitesi",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "PostgreSQL.Database(",
+                "    \"localhost:55432\",",
+                "    \"banking_dw_test\",",
+                "    [Query = \"SELECT bank_source, fx_source, latest_decision, latest_as_of_date, freshness_warning, trusted_decision, trusted_as_of_date, portfolio_month_end, portfolio_data_warning, gross_loan_balance_try, par30_balance_try, npl_balance_try FROM audit.portfolio_trusted_quality\"]",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sentetik Sektör Karşılaştırması",
+        "columns": [
+          {
+            "name": "Makro kaynağı",
+            "sourceColumn": "macro_source",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sektör kaynağı",
+            "sourceColumn": "sector_source",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Son karar",
+            "sourceColumn": "latest_decision",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Karar tarihi",
+            "sourceColumn": "latest_as_of_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Güncellik uyarısı",
+            "sourceColumn": "freshness_warning",
+            "dataType": "boolean",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir karar",
+            "sourceColumn": "trusted_decision",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir karar tarihi",
+            "sourceColumn": "trusted_as_of_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Gösterge veri uyarısı",
+            "sourceColumn": "observation_data_warning",
+            "dataType": "boolean",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Veri seti",
+            "sourceColumn": "dataset_code",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Güvenilir çekim tarihi",
+            "sourceColumn": "extract_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Gösterge kodu",
+            "sourceColumn": "indicator_code",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Gösterge",
+            "sourceColumn": "indicator_name_tr",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Gözlem tarihi",
+            "sourceColumn": "observation_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Gözlem revizyonu",
+            "sourceColumn": "revision_number",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kaynak yayın tarihi",
+            "sourceColumn": "publication_date",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Birim",
+            "sourceColumn": "unit_code",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "observation_value",
+            "sourceColumn": "observation_value",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Gösterge değeri",
+            "expression": [
+              "IF (",
+              "    COUNTROWS ( 'Sentetik Sektör Karşılaştırması' ) = 1,",
+              "    SELECTEDVALUE ( 'Sentetik Sektör Karşılaştırması'[observation_value] )",
+              ")"
+            ],
+            "formatString": "#,0.##########"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sentetik Sektör Karşılaştırması",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "PostgreSQL.Database(",
+                "    \"localhost:55432\",",
+                "    \"banking_dw_test\",",
+                "    [Query = \"SELECT macro_source, sector_source, latest_decision, latest_as_of_date, freshness_warning, trusted_decision, trusted_as_of_date, observation_data_warning, dataset_code, extract_date, indicator_code, indicator_name_tr, observation_date, revision_number, publication_date, unit_code, observation_value FROM audit.sector_trusted_observations\"]",
+                ")"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

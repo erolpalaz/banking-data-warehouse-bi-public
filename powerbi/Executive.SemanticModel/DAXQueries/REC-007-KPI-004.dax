@@ -1,0 +1,26 @@
+EVALUATE
+SELECTCOLUMNS (
+    FILTER (
+        'Sentetik Yönetici Yayını',
+        'Sentetik Yönetici Yayını'[Banka kaynağı] = "SYN-REC007-KPI004-PAR30"
+    ),
+    "bank_source", 'Sentetik Yönetici Yayını'[Banka kaynağı],
+    "fx_source", 'Sentetik Yönetici Yayını'[Kur kaynağı],
+    "latest_decision", 'Sentetik Yönetici Yayını'[Son karar],
+    "trusted_as_of_date", 'Sentetik Yönetici Yayını'[Güvenilir tarih],
+    "gross_loan_balance_try", [Brüt Kredi Bakiyesi (TRY)],
+    "par30_balance_try", [PAR30 Bakiyesi (TRY)],
+    "par30_ratio", [PAR30 Oranı]
+)
+ORDER BY [fx_source]
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_row_count", COUNTROWS ( 'Sentetik Yönetici Yayını' ),
+        "fixture_fx_source_count", DISTINCTCOUNT ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),
+        "multi_pair_par30_balance_try", [PAR30 Bakiyesi (TRY)],
+        "multi_pair_par30_ratio", [PAR30 Oranı]
+    ),
+    'Sentetik Yönetici Yayını'[Banka kaynağı] = "SYN-REC007-KPI004-PAR30"
+)

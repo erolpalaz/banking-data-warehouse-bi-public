@@ -1,0 +1,158 @@
+version: 1
+model_name: banking_analytics_warehouse
+reporting_currency: TRY
+
+reserved_dimension_members:
+  - key: 0
+    code: UNKNOWN
+    meaning: Business key exists but the valid dimension version is not yet available.
+  - key: -1
+    code: NOT_APPLICABLE
+    meaning: The dimension is not meaningful for the business event.
+
+scd_standard:
+  interval: "[effective_from, effective_to)"
+  current_effective_to: "9999-12-31"
+  overlap_allowed: false
+  single_current_row: true
+
+dimensions:
+  - name: dim_date
+    business_key: [full_date]
+    scd_type: 0
+  - name: dim_customer
+    business_key: [customer_id]
+    scd_type: 2
+  - name: dim_account
+    business_key: [account_id]
+    scd_type: 2
+  - name: dim_loan
+    business_key: [loan_id]
+    scd_type: 2
+  - name: dim_product
+    business_key: [product_code]
+    scd_type: 2
+    attributes_by_code:
+      SYN-DEMAND:
+        product_name: Demand deposit
+        hierarchy:
+          2025-01-01: {group: DEMAND_DEPOSIT, category: RETAIL_DEPOSITS}
+      SYN-TERM:
+        product_name: Term deposit
+        hierarchy:
+          2025-01-01: {group: TERM_DEPOSIT, category: RETAIL_DEPOSITS}
+      SYN-PERSONAL:
+        product_name: Personal loan
+        hierarchy:
+          2025-01-01: {group: PERSONAL_LOAN, category: RETAIL_LENDING}
+  - name: dim_branch
+    business_key: [branch_code]
+    scd_type: 2
+    attributes_by_code:
+      SYN-B01: {branch_name: Synthetic branch 01}
+      SYN-B02: {branch_name: Synthetic branch 02}
+      SYN-B03: {branch_name: Synthetic branch 03}
+  - name: dim_channel
+    business_key: [channel_code]
+    scd_type: 2
+    attributes_by_code:
+      BRANCH: {channel_name: Branch, is_customer_facing: true}
+      ATM: {channel_name: ATM, is_customer_facing: true}
+      POS: {channel_name: Point of sale, is_customer_facing: true}
+      MOBILE: {channel_name: Mobile banking, is_customer_facing: true}
+      INTERNET: {channel_name: Internet banking, is_customer_facing: true}
+  - name: dim_currency
+    business_key: [currency_code]
+    scd_type: 0
+    attributes_by_code:
+      TRY: {currency_name: Turkish lira, minor_unit: 2}
+      USD: {currency_name: US dollar, minor_unit: 2}
+      EUR: {currency_name: Euro, minor_unit: 2}
+  - name: dim_transaction_type
+    business_key: [transaction_type_code]
+    scd_type: 2
+    attributes_by_code:
+      SYN-TRANSFER: {transaction_type_name: Transfer, transaction_group: TRANSFER}
+      SYN-INQUIRY: {transaction_type_name: Inquiry, transaction_group: INQUIRY}
+      SYN-FEE: {transaction_type_name: System fee, transaction_group: FEE}
+  - name: dim_dq_rule
+    business_key: [rule_code, rule_version]
+    scd_type: versioned
+  - name: dim_indicator
+    business_key: [indicator_code]
+    scd_type: 2
+
+facts:
+  - name: fact_account_balance_daily
+    fact_type: periodic_snapshot
+    grain: [account_id, balance_date, currency_code]
+    date_role: balance_date
+    measures:
+      ledger_balance_original: semi_additive
+      available_balance_original: semi_additive
+      fx_rate_to_try: non_additive
+      ledger_balance_try: semi_additive
+      available_balance_try: semi_additive
+
+  - name: fact_transaction
+    fact_type: transaction
+    grain: [transaction_id]
+    date_role: transaction_timestamp
+    measures:
+      amount_original: additive
+      signed_amount_original: additive
+      amount_try: additive
+      signed_amount_try: additive
+      eligible_transaction_count: additive
+
+  - name: fact_loan_snapshot_monthly
+    fact_type: periodic_snapshot
+    grain: [loan_id, snapshot_date]
+    date_role: snapshot_date
+    measures:
+      outstanding_principal_original: semi_additive
+      outstanding_principal_try: semi_additive
+      accrued_interest_original: semi_additive
+      past_due_principal_original: semi_additive
+      days_past_due: non_additive
+
+  - name: fact_loan_payment_allocation
+    fact_type: transaction
+    grain: [payment_id, allocation_seq]
+    date_role: payment_date
+    measures:
+      principal_paid_original: additive
+      interest_paid_original: additive
+      fee_paid_original: additive
+      total_allocation_original: additive
+      total_allocation_try: additive
+
+  - name: fact_fx_rate_daily
+    fact_type: reference
+    grain: [rate_date, currency_code, rate_type_code]
+    date_role: rate_date
+    measures:
+      rate_to_try: non_additive
+
+  - name: fact_external_indicator_observation
+    fact_type: observation
+    grain: [source_system, dataset_code, indicator_code, observation_date, revision_number]
+    date_role: observation_date
+    measures:
+      observation_value: metadata_dependent
+
+  - name: fact_data_quality_result
+    fact_type: audit
+    grain: [rule_code, dataset_code, pipeline_run_id]
+    date_role: run_date
+    measures:
+      records_evaluated: conditionally_additive
+      records_failed: conditionally_additive
+      pass_rate: non_additive
+      severity_weight: non_additive
+
+power_bi_relationship_standard:
+  direction: dimension_to_fact
+  cardinality: one_to_many
+  fact_to_fact_relationships: prohibited
+  auto_date_time: prohibited

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ActivityStatus",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 1160,
+    "height": 360,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "showAll": true,
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Müşteri Aktivitesi"
+                    }
+                  },
+                  "Property": "Banka kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Müşteri Aktivitesi.Banka kaynağı",
+              "nativeQueryRef": "Banka kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Müşteri Aktivitesi"
+                    }
+                  },
+                  "Property": "Son karar"
+                }
+              },
+              "queryRef": "Sentetik Müşteri Aktivitesi.Son karar",
+              "nativeQueryRef": "Son karar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Müşteri Aktivitesi"
+                    }
+                  },
+                  "Property": "Karar tarihi"
+                }
+              },
+              "queryRef": "Sentetik Müşteri Aktivitesi.Karar tarihi",
+              "nativeQueryRef": "Karar tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Müşteri Aktivitesi"
+                    }
+                  },
+                  "Property": "Güvenilir tarih"
+                }
+              },
+              "queryRef": "Sentetik Müşteri Aktivitesi.Güvenilir tarih",
+              "nativeQueryRef": "Güvenilir tarih"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Müşteri Aktivitesi"
+                    }
+                  },
+                  "Property": "Güncellik uyarısı"
+                }
+              },
+              "queryRef": "Sentetik Müşteri Aktivitesi.Güncellik uyarısı",
+              "nativeQueryRef": "Güncellik uyarısı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Müşteri Aktivitesi"
+                    }
+                  },
+                  "Property": "Aktif Müşteri"
+                }
+              },
+              "queryRef": "Sentetik Müşteri Aktivitesi.Aktif Müşteri",
+              "nativeQueryRef": "Aktif Müşteri"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+DEFINE
+    VAR FixtureSources =
+        FILTER (
+            VALUES ( 'Sentetik Kanal Benimseme'[Banka kaynağı] ),
+            LEFT ( 'Sentetik Kanal Benimseme'[Banka kaynağı], LEN ( "SYN-REC007-KPI007-" ) )
+                = "SYN-REC007-KPI007-"
+        )
+
+EVALUATE
+CALCULATETABLE (
+    SELECTCOLUMNS (
+        'Sentetik Kanal Benimseme',
+        "bank_source", 'Sentetik Kanal Benimseme'[Banka kaynağı],
+        "fx_source", 'Sentetik Kanal Benimseme'[Kur kaynağı],
+        "latest_decision", 'Sentetik Kanal Benimseme'[Son karar],
+        "latest_as_of_date", 'Sentetik Kanal Benimseme'[Karar tarihi],
+        "trusted_as_of_date", 'Sentetik Kanal Benimseme'[Güvenilir tarih],
+        "freshness_warning", 'Sentetik Kanal Benimseme'[Güncellik uyarısı],
+        "digital_transaction_count", [Uygun Dijital İşlem],
+        "eligible_transaction_count", [Toplam Uygun İşlem],
+        "digital_ratio", [Dijital İşlem Oranı]
+    ),
+    FixtureSources
+)
+ORDER BY [bank_source], [fx_source]
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_rows", COUNTROWS ( 'Sentetik Kanal Benimseme' ),
+        "fixture_banks", DISTINCTCOUNT ( 'Sentetik Kanal Benimseme'[Banka kaynağı] ),
+        "digital_transaction_count", [Uygun Dijital İşlem],
+        "eligible_transaction_count", [Toplam Uygun İşlem],
+        "digital_ratio", [Dijital İşlem Oranı]
+    ),
+    FixtureSources
+)
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_rows", COUNTROWS ( 'Sentetik Kanal Benimseme' ),
+        "fixture_fx_sources", DISTINCTCOUNT ( 'Sentetik Kanal Benimseme'[Kur kaynağı] ),
+        "digital_transaction_count", [Uygun Dijital İşlem],
+        "eligible_transaction_count", [Toplam Uygun İşlem],
+        "digital_ratio", [Dijital İşlem Oranı]
+    ),
+    'Sentetik Kanal Benimseme'[Banka kaynağı] = "SYN-REC007-KPI007-MIXED"
+)

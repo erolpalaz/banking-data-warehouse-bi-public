@@ -1,0 +1,44 @@
+DEFINE
+    VAR FixtureSources =
+        FILTER (
+            VALUES ( 'Sentetik Veri Kalitesi'[Kaynak sistemi] ),
+            'Sentetik Veri Kalitesi'[Kaynak sistemi]
+                IN { "SYN-REC007-KPI010-BRANCH", "SYN-REC007-KPI010-CUSTOMER" }
+        )
+
+EVALUATE
+CALCULATETABLE (
+    SELECTCOLUMNS (
+        'Sentetik Veri Kalitesi',
+        "source_system", 'Sentetik Veri Kalitesi'[Kaynak sistemi],
+        "dataset_code", 'Sentetik Veri Kalitesi'[Veri seti],
+        "source_extract_date", 'Sentetik Veri Kalitesi'[Çekim tarihi],
+        "revision", 'Sentetik Veri Kalitesi'[Revizyon],
+        "pipeline_run_id", 'Sentetik Veri Kalitesi'[Koşu kimliği],
+        "evaluated_rule_count", 'Sentetik Veri Kalitesi'[Değerlendirilen kural adedi],
+        "evaluated_weight", 'Sentetik Veri Kalitesi'[Değerlendirilen ağırlık],
+        "quality_score_pct", 100 * [Veri Kalite Skoru],
+        "publish_decision", 'Sentetik Veri Kalitesi'[Kural kararı],
+        "blocking_rule_codes", 'Sentetik Veri Kalitesi'[Engelleyici kurallar]
+    ),
+    FixtureSources
+)
+ORDER BY [source_system], [dataset_code], [source_extract_date], [revision], [pipeline_run_id]
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_runs", DISTINCTCOUNT ( 'Sentetik Veri Kalitesi'[Koşu kimliği] ),
+        "quality_score_pct", 100 * [Veri Kalite Skoru]
+    ),
+    FixtureSources
+)
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_runs", DISTINCTCOUNT ( 'Sentetik Veri Kalitesi'[Koşu kimliği] ),
+        "quality_score_pct", 100 * [Veri Kalite Skoru]
+    ),
+    'Sentetik Veri Kalitesi'[Kaynak sistemi] = "SYN-REC007-KPI010-CUSTOMER"
+)

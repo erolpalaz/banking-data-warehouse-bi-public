@@ -1,0 +1,35 @@
+EVALUATE
+CALCULATETABLE (
+    SELECTCOLUMNS (
+        'Sentetik Kredi Portföyü Kalitesi',
+        "bank_source", 'Sentetik Kredi Portföyü Kalitesi'[Banka kaynağı],
+        "fx_source", 'Sentetik Kredi Portföyü Kalitesi'[Kur kaynağı],
+        "latest_decision", 'Sentetik Kredi Portföyü Kalitesi'[Son karar],
+        "latest_as_of_date", 'Sentetik Kredi Portföyü Kalitesi'[Karar tarihi],
+        "freshness_warning", 'Sentetik Kredi Portföyü Kalitesi'[Güncellik uyarısı],
+        "trusted_decision", 'Sentetik Kredi Portföyü Kalitesi'[Güvenilir karar],
+        "trusted_as_of_date", 'Sentetik Kredi Portföyü Kalitesi'[Güvenilir karar tarihi],
+        "portfolio_month_end", 'Sentetik Kredi Portföyü Kalitesi'[Portföy ay sonu],
+        "portfolio_data_warning", 'Sentetik Kredi Portföyü Kalitesi'[Portföy veri uyarısı],
+        "gross_loan_balance_try", [Portföy brüt kredi bakiyesi (TRY)],
+        "par30_balance_try", [Portföy PAR30 bakiyesi (TRY)],
+        "npl_balance_try", [Portföy NPL bakiyesi (TRY)],
+        "par30_ratio", [Portföy PAR30 oranı],
+        "npl_ratio", [Portföy NPL oranı]
+    ),
+    'Sentetik Kredi Portföyü Kalitesi'[Banka kaynağı] = "SYN-REC007-KPI005-NPL"
+)
+ORDER BY [bank_source], [fx_source]
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_fx_sources", DISTINCTCOUNT ( 'Sentetik Kredi Portföyü Kalitesi'[Kur kaynağı] ),
+        "gross_loan_balance_try", [Portföy brüt kredi bakiyesi (TRY)],
+        "par30_balance_try", [Portföy PAR30 bakiyesi (TRY)],
+        "npl_balance_try", [Portföy NPL bakiyesi (TRY)],
+        "par30_ratio", [Portföy PAR30 oranı],
+        "npl_ratio", [Portföy NPL oranı]
+    ),
+    'Sentetik Kredi Portföyü Kalitesi'[Banka kaynağı] = "SYN-REC007-KPI005-NPL"
+)

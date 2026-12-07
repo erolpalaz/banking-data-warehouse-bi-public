@@ -1,0 +1,20 @@
+# This migration is checksummed over exact bytes on Windows and Linux.
+/sql/migrations/003_typed_staging.sql text eol=lf
+/sql/migrations/004_currency_dimension.sql text eol=lf
+/sql/migrations/008_synthetic_date_dimension.sql text eol=lf
+/sql/migrations/006_channel_dimension.sql text eol=lf
+/sql/migrations/007_transaction_type_dimension.sql text eol=lf
+/sql/migrations/009_product_dimension.sql text eol=lf
+/sql/migrations/010_branch_dimension.sql text eol=lf
+/sql/migrations/011_customer_dimension.sql text eol=lf
+/sql/migrations/012_account_dimension.sql text eol=lf
+/sql/migrations/013_loan_dimension.sql text eol=lf
+# Preserve the exact bytes already recorded by the isolated test migration ledger.
+/sql/migrations/018_transaction_fact.sql -text
+/sql/migrations/019_transaction_nonnegative_amount.sql text eol=lf
+/sql/migrations/020_loan_monthly_fact.sql text eol=lf
+/sql/migrations/021_loan_payment_allocation_fact.sql text eol=lf
+/sql/migrations/022_loan_allocation_total_precision.sql text eol=lf
+/sql/migrations/023_external_indicator_fact.sql text eol=lf
+/sql/migrations/024_data_quality_result_fact.sql text eol=lf
+/sql/migrations/025_data_quality_severity_policy.sql text eol=lf

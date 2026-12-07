@@ -1,0 +1,178 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "BranchFinancials",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 1400,
+    "height": 360,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "showAll": true,
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Banka kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Banka kaynağı",
+              "nativeQueryRef": "Banka kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Kur kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Kur kaynağı",
+              "nativeQueryRef": "Kur kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Son karar"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Son karar",
+              "nativeQueryRef": "Son karar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Karar tarihi"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Karar tarihi",
+              "nativeQueryRef": "Karar tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Güncellik uyarısı"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Güncellik uyarısı",
+              "nativeQueryRef": "Güncellik uyarısı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Güvenilir ay sonu"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Güvenilir ay sonu",
+              "nativeQueryRef": "Güvenilir ay sonu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Şube kodu"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Şube kodu",
+              "nativeQueryRef": "Şube kodu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Bölge"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Bölge",
+              "nativeQueryRef": "Bölge"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Şube mevduatı (TRY)"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Şube mevduatı (TRY)",
+              "nativeQueryRef": "Şube mevduatı (TRY)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Şube brüt kredi bakiyesi (TRY)"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Şube brüt kredi bakiyesi (TRY)",
+              "nativeQueryRef": "Şube brüt kredi bakiyesi (TRY)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Şube Performansı"
+                    }
+                  },
+                  "Property": "Finansal veri uyarısı"
+                }
+              },
+              "queryRef": "Sentetik Şube Performansı.Finansal veri uyarısı",
+              "nativeQueryRef": "Finansal veri uyarısı"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

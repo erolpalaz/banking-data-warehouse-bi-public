@@ -1,0 +1,14 @@
+EVALUATE
+SELECTCOLUMNS (
+    FILTER (
+        'Sentetik Yönetici Yayını',
+        'Sentetik Yönetici Yayını'[Banka kaynağı] = "SYN-REC007-BANK"
+    ),
+    "bank_source", 'Sentetik Yönetici Yayını'[Banka kaynağı],
+    "fx_source", 'Sentetik Yönetici Yayını'[Kur kaynağı],
+    "latest_decision", 'Sentetik Yönetici Yayını'[Son karar],
+    "latest_as_of_date", 'Sentetik Yönetici Yayını'[Karar tarihi],
+    "trusted_as_of_date", 'Sentetik Yönetici Yayını'[Güvenilir tarih],
+    "freshness_warning", 'Sentetik Yönetici Yayını'[Güncellik uyarısı]
+)
+ORDER BY [fx_source]

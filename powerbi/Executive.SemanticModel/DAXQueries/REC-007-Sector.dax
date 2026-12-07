@@ -1,0 +1,34 @@
+EVALUATE
+CALCULATETABLE (
+    SELECTCOLUMNS (
+        'Sentetik Sektör Karşılaştırması',
+        "macro_source", 'Sentetik Sektör Karşılaştırması'[Makro kaynağı],
+        "sector_source", 'Sentetik Sektör Karşılaştırması'[Sektör kaynağı],
+        "latest_decision", 'Sentetik Sektör Karşılaştırması'[Son karar],
+        "latest_as_of_date", 'Sentetik Sektör Karşılaştırması'[Karar tarihi],
+        "freshness_warning", 'Sentetik Sektör Karşılaştırması'[Güncellik uyarısı],
+        "trusted_decision", 'Sentetik Sektör Karşılaştırması'[Güvenilir karar],
+        "trusted_as_of_date", 'Sentetik Sektör Karşılaştırması'[Güvenilir karar tarihi],
+        "observation_data_warning", 'Sentetik Sektör Karşılaştırması'[Gösterge veri uyarısı],
+        "dataset_code", 'Sentetik Sektör Karşılaştırması'[Veri seti],
+        "extract_date", 'Sentetik Sektör Karşılaştırması'[Güvenilir çekim tarihi],
+        "indicator_code", 'Sentetik Sektör Karşılaştırması'[Gösterge kodu],
+        "indicator_name_tr", 'Sentetik Sektör Karşılaştırması'[Gösterge],
+        "observation_date", 'Sentetik Sektör Karşılaştırması'[Gözlem tarihi],
+        "revision_number", 'Sentetik Sektör Karşılaştırması'[Gözlem revizyonu],
+        "publication_date", 'Sentetik Sektör Karşılaştırması'[Kaynak yayın tarihi],
+        "unit_code", 'Sentetik Sektör Karşılaştırması'[Birim],
+        "observation_value", [Gösterge değeri]
+    ),
+    'Sentetik Sektör Karşılaştırması'[Makro kaynağı] = "SYN-REC007-SECTOR-MACRO"
+)
+ORDER BY [sector_source], [dataset_code], [indicator_code], [observation_date]
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_pairs", DISTINCTCOUNT ( 'Sentetik Sektör Karşılaştırması'[Sektör kaynağı] ),
+        "observation_value", [Gösterge değeri]
+    ),
+    'Sentetik Sektör Karşılaştırması'[Makro kaynağı] = "SYN-REC007-SECTOR-MACRO"
+)

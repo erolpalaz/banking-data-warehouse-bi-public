@@ -1,0 +1,22 @@
+EVALUATE
+SELECTCOLUMNS (
+    FILTER (
+        'Sentetik Yönetici Yayını',
+        'Sentetik Yönetici Yayını'[Banka kaynağı] = "SYN-REC007-KPI001-DEPOSITS"
+    ),
+    "bank_source", 'Sentetik Yönetici Yayını'[Banka kaynağı],
+    "fx_source", 'Sentetik Yönetici Yayını'[Kur kaynağı],
+    "latest_decision", 'Sentetik Yönetici Yayını'[Son karar],
+    "trusted_as_of_date", 'Sentetik Yönetici Yayını'[Güvenilir tarih],
+    "total_deposits_try", [Toplam Mevduat (TRY)]
+)
+ORDER BY [fx_source]
+
+EVALUATE
+ROW (
+    "multi_pair_total_deposits_try",
+    CALCULATE (
+        [Toplam Mevduat (TRY)],
+        'Sentetik Yönetici Yayını'[Banka kaynağı] = "SYN-REC007-KPI001-DEPOSITS"
+    )
+)

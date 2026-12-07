@@ -1,0 +1,47 @@
+# Secrets and local settings
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Generated and local data
+data/raw/
+data/generated/
+data/processed/
+data/external/cache/
+*.parquet
+
+# Airflow
+airflow/logs/
+airflow/airflow.db
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary artifacts
+*.log
+*.tmp
+*.bak
+/banking-data-warehouse-bi-week1-day2.zip
+
+# Local PostgreSQL data must never be included in a portfolio export
+.pgdata/

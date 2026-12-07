@@ -1,0 +1,45 @@
+version: 1
+status: scenario_contract_not_generated_data
+reproducibility:
+  random_seed: 104729
+  business_date_start: 2025-01-01
+  business_date_end: 2025-06-30
+  timezone: Europe/Istanbul
+  deterministic_ids: true
+  generator_version_required: true
+  sensitive_data: none
+  official_data_policy: Official FX and macro/sector observations are separate inputs; never label invented reference values as official.
+baseline:
+  customers: 1000
+  accounts: 1500
+  loans: 400
+  transactions: 12000
+  currencies: [TRY, USD, EUR]
+  channels: [BRANCH, ATM, POS, MOBILE, INTERNET]
+  cohort: one_reproducible_seeded_fixture
+  balanced_accounting: payment_totals_equal_allocations
+  event_policy: no_negative_payments_no_refunds_in_mvp
+scenarios:
+  - {id: SYN-001, kind: healthy, case: customer_segment_changes_mid_period, expected: historical_scd2_key_changes_without_rewriting_older_fact}
+  - {id: SYN-002, kind: healthy, case: account_moves_branch_mid_period, expected: balance_and_transaction_use_as_of_service_branch}
+  - {id: SYN-003, kind: healthy, case: weekend_fx_fallback, expected: prior_business_day_rate_and_used_rate_date_within_five_calendar_days}
+  - {id: SYN-004, kind: healthy, case: partially_paid_installment_crosses_30_and_90_days, expected: month_end_dpd_and_par_npl_flags_change}
+  - {id: SYN-005, kind: healthy, case: loan_written_off_between_month_ends, expected: prior_month_active_current_month_excluded_from_active_gross}
+  - {id: SYN-006, kind: healthy, case: original_transaction_and_later_reversal, expected: both_atomic_events_retained_but_neither_eligible_in_current_restated_kpi}
+  - {id: SYN-007, kind: healthy, case: system_generated_fee_and_failed_customer_attempt, expected: both_excluded_from_activity_and_channel_kpis}
+  - {id: SYN-008, kind: healthy, case: late_arriving_customer_dimension, expected: unknown_key_audited_then_rekeyed_without_fact_duplication}
+  - {id: SYN-009, kind: boundary, case: no_eligible_transactions_or_zero_deposit_denominator, expected: ratios_null_not_zero_or_infinite}
+  - {id: SYN-010, kind: boundary, case: month_end_30_day_window_and_prior_month_comparison, expected: inclusive_window_and_no_growth_if_prior_month_missing}
+  - {id: SYN-011, kind: fault, case: duplicate_account_date_currency_balance, dq: ACC-004, expected: quarantine_and_block_deposit_mart}
+  - {id: SYN-012, kind: fault, case: payment_total_differs_from_allocations_by_0_02, dq: LOA-008, expected: quarantine_and_block_loan_mart}
+  - {id: SYN-013, kind: fault, case: overlapping_segment_intervals, dq: CUS-005, expected: block_affected_historical_marts}
+  - {id: SYN-014, kind: fault, case: weekend_fx_rate_older_than_five_days, dq: REF-008, expected: block_affected_monetary_marts}
+  - {id: SYN-015, kind: fault, case: orphan_reversal, dq: TRX-009, expected: quarantine_and_block_activity_channel_marts}
+  - {id: SYN-016, kind: fault, case: loan_snapshot_negative_principal, dq: LOA-010, expected: block_loan_marts}
+  - {id: SYN-017, kind: fault, case: raw_row_dropped_between_raw_and_staging, dq: REC-001, expected: block_dependent_marts}
+  - {id: SYN-018, kind: fault, case: published_external_indicator_unit_missing, dq: REF-009, expected: warning_or_block_by_threshold_sector_mart_only}
+validation:
+  healthy_expectations: exact_at_fact_grain_and_reconciliation_pass
+  fault_expectations: each_fault_generated_as_separate_run_with_expected_rule_and_gate
+  baseline_is_immutable: true
+  golden_kpi_values: generated_and_committed_only_after_implementation_review

@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "PublicationStatus",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 1160,
+    "height": 360,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "showAll": true,
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Banka kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Banka kaynağı",
+              "nativeQueryRef": "Banka kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Kur kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Kur kaynağı",
+              "nativeQueryRef": "Kur kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Son karar"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Son karar",
+              "nativeQueryRef": "Son karar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Karar tarihi"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Karar tarihi",
+              "nativeQueryRef": "Karar tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Güvenilir tarih"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Güvenilir tarih",
+              "nativeQueryRef": "Güvenilir tarih"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Güncellik uyarısı"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Güncellik uyarısı",
+              "nativeQueryRef": "Güncellik uyarısı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Toplam Mevduat (TRY)"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Toplam Mevduat (TRY)",
+              "nativeQueryRef": "Toplam Mevduat (TRY)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Brüt Kredi Bakiyesi (TRY)"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Brüt Kredi Bakiyesi (TRY)",
+              "nativeQueryRef": "Brüt Kredi Bakiyesi (TRY)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Kredi/Mevduat Oranı"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Kredi/Mevduat Oranı",
+              "nativeQueryRef": "Kredi/Mevduat Oranı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "PAR30 Oranı"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.PAR30 Oranı",
+              "nativeQueryRef": "PAR30 Oranı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "NPL Oranı"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.NPL Oranı",
+              "nativeQueryRef": "NPL Oranı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Aylık Mevduat Büyümesi"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Aylık Mevduat Büyümesi",
+              "nativeQueryRef": "Aylık Mevduat Büyümesi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Yönetici Yayını"
+                    }
+                  },
+                  "Property": "Aylık Kredi Büyümesi"
+                }
+              },
+              "queryRef": "Sentetik Yönetici Yayını.Aylık Kredi Büyümesi",
+              "nativeQueryRef": "Aylık Kredi Büyümesi"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

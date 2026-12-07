@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ChannelStatus",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 1160,
+    "height": 360,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "showAll": true,
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Banka kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Banka kaynağı",
+              "nativeQueryRef": "Banka kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Kur kaynağı"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Kur kaynağı",
+              "nativeQueryRef": "Kur kaynağı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Son karar"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Son karar",
+              "nativeQueryRef": "Son karar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Karar tarihi"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Karar tarihi",
+              "nativeQueryRef": "Karar tarihi"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Güvenilir tarih"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Güvenilir tarih",
+              "nativeQueryRef": "Güvenilir tarih"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Güncellik uyarısı"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Güncellik uyarısı",
+              "nativeQueryRef": "Güncellik uyarısı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Uygun Dijital İşlem"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Uygun Dijital İşlem",
+              "nativeQueryRef": "Uygun Dijital İşlem"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Toplam Uygun İşlem"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Toplam Uygun İşlem",
+              "nativeQueryRef": "Toplam Uygun İşlem"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Toplam Uygun İşlem Tutarı (TRY)"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Toplam Uygun İşlem Tutarı (TRY)",
+              "nativeQueryRef": "Toplam Uygun İşlem Tutarı (TRY)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sentetik Kanal Benimseme"
+                    }
+                  },
+                  "Property": "Dijital İşlem Oranı"
+                }
+              },
+              "queryRef": "Sentetik Kanal Benimseme.Dijital İşlem Oranı",
+              "nativeQueryRef": "Dijital İşlem Oranı"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

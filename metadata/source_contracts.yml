@@ -1,0 +1,92 @@
+version: 1
+scope: synthetic_operational_sources_and_reference_inputs
+conventions:
+  source_timezone: Europe/Istanbul
+  date_interval: "[valid_from, valid_to)"
+  money: decimal_18_2
+  rate: decimal_20_10
+  raw_ingestion_fields: [source_system, source_extract_date, pipeline_run_id, ingested_at, source_record_hash]
+  required_by_default: true
+  raw_snapshot_required_for_current_tables: [src_customer, src_account, src_loan]
+  synthetic_disclaimer: All customer, account, loan and transaction records are synthetic.
+datasets:
+  src_customer:
+    grain: [customer_id]
+    cadence: daily
+    fields: {customer_id: string, customer_type: string, acquisition_date: date, customer_status: string, city_code: string}
+  src_customer_segment_history:
+    grain: [customer_id, valid_from]
+    cadence: daily
+    fields: {customer_id: string, segment_code: string, valid_from: date, valid_to: date_nullable}
+  src_account:
+    grain: [account_id]
+    cadence: daily
+    fields: {account_id: string, customer_id: string, product_code: string, currency_code: string, opened_at: date, closed_at: date_nullable, account_status: string, is_technical: boolean}
+    allowed_account_status: [ACTIVE, CLOSED]
+  src_daily_account_balance:
+    grain: [account_id, balance_date, currency_code]
+    cadence: daily_t_plus_1
+    fields: {account_id: string, balance_date: date, currency_code: string, ledger_balance: decimal_18_2, available_balance: decimal_18_2}
+  src_account_branch_history:
+    grain: [account_id, valid_from]
+    cadence: daily
+    fields: {account_id: string, branch_code: string, valid_from: date, valid_to: date_nullable}
+  src_loan:
+    grain: [loan_id]
+    cadence: daily
+    fields: {loan_id: string, customer_id: string, product_code: string, branch_code: string, currency_code: string, disbursement_date: date, disbursed_principal: decimal_18_2, maturity_date: date, loan_status: string}
+  src_loan_installment:
+    grain: [loan_id, installment_no]
+    cadence: daily
+    fields: {loan_id: string, installment_no: integer, due_date: date, scheduled_principal: decimal_18_2, scheduled_interest: decimal_18_2}
+  src_loan_payment:
+    grain: [payment_id]
+    cadence: daily
+    fields: {payment_id: string, loan_id: string, payment_date: date, payment_total: decimal_18_2, currency_code: string, channel_code: string, source_transaction_id: string_nullable}
+  src_loan_payment_allocation:
+    grain: [payment_id, allocation_seq]
+    cadence: daily
+    fields: {payment_id: string, allocation_seq: integer, installment_no: integer, principal_paid: decimal_18_2, interest_paid: decimal_18_2, fee_paid: decimal_18_2}
+  src_loan_status_event:
+    grain: [loan_id, event_timestamp, event_type]
+    cadence: daily
+    fields: {loan_id: string, event_timestamp: timestamp_tz, event_type: string, principal_writeoff: decimal_18_2}
+    allowed_event_type: [DISBURSED, RESTRUCTURED, CLOSED, WRITE_OFF]
+  src_transaction:
+    grain: [transaction_id]
+    cadence: intraday_or_daily
+    fields: {transaction_id: string, account_id: string, customer_id: string_nullable, transaction_timestamp: timestamp_tz, transaction_type_code: string, channel_code: string, transaction_status: string, currency_code: string, amount: decimal_18_2, direction: string, is_customer_initiated: boolean, original_transaction_id: string_nullable}
+    allowed_transaction_status: [SUCCESS, FAILED, CANCELLED, REVERSAL]
+    allowed_direction: [DEBIT, CREDIT]
+  src_product:
+    grain: [product_code, valid_from]
+    cadence: as_changed
+    fields: {product_code: string, product_family: string, valid_from: date, valid_to: date_nullable}
+  src_branch:
+    grain: [branch_code, valid_from]
+    cadence: as_changed
+    fields: {branch_code: string, region_code: string, valid_from: date, valid_to: date_nullable}
+  src_channel:
+    grain: [channel_code, valid_from]
+    cadence: as_changed
+    fields: {channel_code: string, channel_class: string, is_digital: boolean, valid_from: date, valid_to: date_nullable}
+  src_transaction_type:
+    grain: [transaction_type_code, valid_from]
+    cadence: as_changed
+    fields: {transaction_type_code: string, is_financial: boolean, is_kpi_eligible: boolean, valid_from: date, valid_to: date_nullable}
+  src_currency:
+    grain: [currency_code]
+    cadence: as_changed
+    fields: {currency_code: string, iso_numeric_code: string}
+  src_fx_rate:
+    grain: [rate_date, currency_code, rate_type_code]
+    cadence: business_daily
+    fields: {rate_date: date, currency_code: string, rate_type_code: string, rate_to_try: decimal_20_10, source_published_at: timestamp_tz}
+  src_macro_indicator:
+    grain: [indicator_code, observation_date, revision_number]
+    cadence: series_specific
+    fields: {indicator_code: string, observation_date: date, revision_number: integer, observation_value: decimal_20_10, unit_code: string, published_at: timestamp_tz, source_label: string}
+  src_sector_benchmark:
+    grain: [indicator_code, observation_date, revision_number]
+    cadence: monthly_or_quarterly
+    fields: {indicator_code: string, observation_date: date, revision_number: integer, observation_value: decimal_20_10, unit_code: string, published_at: timestamp_tz, source_label: string}

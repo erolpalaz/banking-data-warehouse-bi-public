@@ -1,0 +1,25 @@
+EVALUATE
+SELECTCOLUMNS (
+    FILTER (
+        'Sentetik Yönetici Yayını',
+        'Sentetik Yönetici Yayını'[Banka kaynağı] = "SYN-REC007-KPI003-RATIO"
+    ),
+    "bank_source", 'Sentetik Yönetici Yayını'[Banka kaynağı],
+    "fx_source", 'Sentetik Yönetici Yayını'[Kur kaynağı],
+    "latest_decision", 'Sentetik Yönetici Yayını'[Son karar],
+    "trusted_as_of_date", 'Sentetik Yönetici Yayını'[Güvenilir tarih],
+    "gross_loan_balance_try", [Brüt Kredi Bakiyesi (TRY)],
+    "total_deposits_try", [Toplam Mevduat (TRY)],
+    "loan_to_deposit_ratio", [Kredi/Mevduat Oranı]
+)
+ORDER BY [fx_source]
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_row_count", COUNTROWS ( 'Sentetik Yönetici Yayını' ),
+        "fixture_fx_source_count", DISTINCTCOUNT ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),
+        "multi_pair_loan_to_deposit_ratio", [Kredi/Mevduat Oranı]
+    ),
+    'Sentetik Yönetici Yayını'[Banka kaynağı] = "SYN-REC007-KPI003-RATIO"
+)

@@ -1,0 +1,260 @@
+version: 2
+
+sources:
+  - name: audit
+    schema: audit
+    tables:
+      - name: account_balance_discrepancy
+      - name: loan_principal_discrepancy
+      - name: payment_allocation_discrepancy
+      - name: transaction_discrepancy
+      - name: pipeline_run
+  - name: warehouse
+    schema: dw
+    tables:
+      - name: fact_account_balance_daily
+      - name: dim_date
+      - name: dim_account
+      - name: dim_product
+      - name: fact_loan_snapshot_monthly
+      - name: dim_loan
+      - name: fact_transaction
+      - name: dim_customer
+      - name: dim_channel
+      - name: fact_data_quality_result
+
+models:
+  - name: kpi_001_monthly_deposits
+    description: "Sentetik KPI-001. Her kaynak sistem ve uygun bakiye bulunan takvim ay sonu için bir satır."
+    columns:
+      - name: is_synthetic
+        description: "Örnek raporun sentetik veri etiketi."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: eligible_account_count
+        description: "Uygun bakiyesi bulunan farklı hesapların sayısı."
+        data_tests: [not_null]
+      - name: source_system
+        data_tests: [not_null]
+      - name: month_end
+        data_tests: [not_null]
+      - name: total_deposits_try
+        data_tests: [not_null]
+  - name: kpi_002_monthly_gross_loan_balance
+    description: "Sentetik KPI-002. Her kaynak sistem ve uygun kredi bulunan takvim ay sonu için bir satır."
+    columns:
+      - name: is_synthetic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: source_system
+        data_tests: [not_null]
+      - name: month_end
+        data_tests: [not_null]
+      - name: eligible_loan_count
+        data_tests: [not_null]
+      - name: gross_loan_balance_try
+        data_tests: [not_null]
+  - name: kpi_003_monthly_loan_to_deposit_ratio
+    description: "Sentetik KPI-003. Kredi veya mevduat bakiyesi bulunan kaynak sistem ve takvim ay sonu başına bir satır."
+    columns:
+      - name: is_synthetic
+        description: "Mevcut bileşenlerin tümü sentetikse true."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: source_system
+        data_tests: [not_null]
+      - name: month_end
+        data_tests: [not_null]
+      - name: gross_loan_balance_try
+        description: "KPI-002 brüt kredi bakiyesi, TRY."
+      - name: total_deposits_try
+        description: "KPI-001 toplam mevduat, TRY."
+      - name: loan_to_deposit_ratio
+        description: "Brüt kredi bakiyesi / toplam mevduat. Bileşenlerden biri eksikse veya mevduat sıfırsa NULL."
+  - name: kpi_004_monthly_par30
+    description: "Sentetik KPI-004. Aktif kredisi bulunan kaynak sistem ve takvim ay sonu başına bir satır."
+    columns:
+      - name: is_synthetic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: source_system
+        data_tests: [not_null]
+      - name: month_end
+        data_tests: [not_null]
+      - name: gross_loan_balance_try
+        description: "Aktif portföyün kalan anaparası, TRY."
+        data_tests: [not_null]
+      - name: par30_balance_try
+        description: "30 gün ve üzeri geciken aktif kredilerin kalan anaparası, TRY."
+        data_tests: [not_null]
+      - name: par30_ratio
+        description: "PAR30 bakiyesi / brüt kredi bakiyesi. Brüt kredi bakiyesi sıfırsa NULL."
+  - name: kpi_005_monthly_npl
+    description: "Sentetik KPI-005. Terkin edilmemiş aktif kredisi bulunan kaynak sistem ve takvim ay sonu başına bir satır."
+    columns:
+      - name: is_synthetic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: source_system
+        data_tests: [not_null]
+      - name: month_end
+        data_tests: [not_null]
+      - name: gross_loan_balance_try
+        description: "Terkin edilmemiş aktif portföyün kalan anaparası, TRY."
+        data_tests: [not_null]
+      - name: npl_balance_try
+        description: "90 gün ve üzeri geciken terkin edilmemiş aktif kredilerin kalan anaparası, TRY."
+        data_tests: [not_null]
+      - name: npl_ratio
+        description: "NPL bakiyesi / brüt kredi bakiyesi. Brüt kredi bakiyesi sıfırsa NULL."
+  - name: kpi_006_daily_active_customers
+    description: "Sentetik KPI-006. Kaynağın ilk ve son işlem tarihleri arasındaki her İstanbul takvim günü için bir satır."
+    columns:
+      - name: is_synthetic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: source_system
+        data_tests: [not_null]
+      - name: report_date
+        data_tests: [not_null]
+      - name: active_customer_count
+        description: "Rapor günü dahil 30 günde, rapor gününe kadar terslenmemiş uygun işlemi olan tekil müşteri sayısı."
+        data_tests: [not_null]
+  - name: kpi_007_digital_transaction_counts
+    description: "Sentetik KPI-007 adetleri. Kaynak sistem, işlem günü ve varsa ters işlem günü başına bir satır. Aralık payı, bitiş gününe kadar terslenmemiş dijital adet toplamının tüm uygun adet toplamına oranıdır."
+    columns:
+      - name: is_synthetic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: source_system
+        data_tests: [not_null]
+      - name: transaction_date
+        description: "Orijinal işlemin İstanbul takvimindeki günü."
+        data_tests: [not_null]
+      - name: reversal_date
+        description: "Ters işlemin İstanbul takvimindeki günü. Ters işlem bulunmadığında NULL."
+      - name: digital_transaction_count
+        data_tests: [not_null]
+      - name: non_digital_transaction_count
+        data_tests: [not_null]
+      - name: eligible_transaction_count
+        data_tests: [not_null]
+  - name: kpi_008_monthly_balance_growth
+    description: "Sentetik KPI-008. Cari veya bir önceki takvim ay sonunda bakiyesi gözlenen kaynak ve bakiye türü başına bir satır."
+    columns:
+      - name: is_synthetic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: source_system
+        data_tests: [not_null]
+      - name: month_end
+        data_tests: [not_null]
+      - name: balance_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [DEPOSIT, LOAN]
+      - name: previous_balance_try
+        description: "Bir önceki takvim ay sonu TRY bakiyesi. Gözlem yoksa NULL."
+      - name: current_balance_try
+        description: "Cari takvim ay sonu TRY bakiyesi. Gözlem yoksa NULL."
+      - name: balance_change_try
+        description: "Cari ve önceki TRY bakiyelerinin farkı. Bir bakiye eksikse NULL."
+      - name: growth_ratio
+        description: "Bakiye farkı / önceki bakiye. Bir bakiye eksikse veya önceki bakiye sıfırsa NULL."
+  - name: kpi_009_daily_transaction_activity
+    description: "Sentetik KPI-009. Kaynak, İstanbul işlem günü, varsa ters işlem günü, kanal ve durum başına uygun adet ve brüt TRY tutarı."
+    columns:
+      - name: is_synthetic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: source_system
+        data_tests: [not_null]
+      - name: transaction_date
+        data_tests: [not_null]
+      - name: reversal_date
+        description: "Uygun orijinal işlemin terslendiği İstanbul takvim günü. Ters işlem yoksa NULL."
+      - name: channel_code
+        data_tests: [not_null]
+      - name: transaction_status_code
+        data_tests: [not_null]
+      - name: eligible_transaction_count
+        data_tests: [not_null]
+      - name: gross_amount_try
+        description: "Uygun işlemlerin fact üzerinde saklanan yönsüz TRY tutarlarının toplamı."
+        data_tests: [not_null]
+  - name: kpi_010_data_quality_score
+    description: "Sentetik KPI-010. Kural sonucu kaydı bulunan pipeline çalıştırması ve veri seti başına bir satır."
+    columns:
+      - name: is_synthetic
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+      - name: pipeline_run_id
+        data_tests: [not_null]
+      - name: dataset_code
+        data_tests: [not_null]
+      - name: evaluated_rule_count
+        data_tests: [not_null]
+      - name: evaluated_weight
+        data_tests: [not_null]
+      - name: quality_score_pct
+        description: "Değerlendirilen kuralların ağırlıklı geçme yüzdesi. Değerlendirme yoksa NULL."
+      - name: publish_decision
+        description: "Kaydedilmiş kural sonuçlarından gelen yayın kararı. Değerlendirme yoksa NULL."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [BLOCKED, WARN, PASS]
+      - name: blocking_rule_codes
+        description: "Yayını engelleyen kural kodları. Engel yoksa NULL."
+      - name: source_system
+        description: "Koşuyu üreten kaynak sistem."
+      - name: source_extract_date
+        description: "Koşunun kaynak çekim tarihi."
+      - name: revision
+        description: "Kaynak çekiminin revizyon numarası."
+      - name: pipeline_run_key
+        description: "Power BI aktarımı için metin biçiminde koşu kimliği."
+      - name: blocking_rule_codes_text
+        description: "Power BI aktarımı için sırasıyla virgülle ayrılan engelleyici kural kodları."

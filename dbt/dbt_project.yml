@@ -1,0 +1,9 @@
+name: banking_dw
+version: '1.0.0'
+config-version: 2
+profile: banking_dw
+on-run-start:
+  - "{{ verify_test_cluster() }}"
+models:
+  banking_dw:
+    +materialized: view

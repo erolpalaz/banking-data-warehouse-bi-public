@@ -1,0 +1,104 @@
+version: 1
+catalog_name: banking_data_quality_rules
+
+severity:
+  Critical:
+    weight: 5
+    default_blocking: true
+  High:
+    weight: 3
+    default_blocking: threshold_dependent
+  Medium:
+    weight: 1
+    default_blocking: false
+
+threshold_profiles:
+  zero_failures: {type: failed_records, operator: eq, value: 0}
+  max_failure_rate_0_1pct: {type: failure_rate, operator: lte, value: 0.001}
+  exact_count: {type: absolute_difference, operator: eq, value: 0}
+  money_original: {type: absolute_difference, operator: lte, value: 0.01}
+  money_try: {type: dynamic, expression: "max(0.01, abs(source_value) * 1e-8)"}
+  rate_precision: {type: absolute_difference, operator: lte, value: 1e-10}
+  ratio_precision: {type: absolute_difference, operator: lte, value: 1e-8}
+  expected_business_date: {type: schedule}
+  latest_closed_month: {type: schedule}
+  source_schedule: {type: schedule}
+  measure_specific: {type: referenced_control}
+  warning_only: {type: warning}
+
+rules:
+  - {id: CON-001, domain: contract, target: incoming_datasets, quality_dimension: completeness, severity: Critical, threshold: zero_failures, test: required_columns_present, affected_products: [dependent_domain_marts]}
+  - {id: CON-002, domain: contract, target: incoming_datasets, quality_dimension: validity, severity: Critical, threshold: zero_failures, test: data_types_match_contract, affected_products: [dependent_domain_marts]}
+  - {id: CON-003, domain: contract, target: raw_records, quality_dimension: completeness, severity: High, threshold: max_failure_rate_0_1pct, test: ingestion_metadata_not_null, affected_products: [dependent_domain_marts]}
+
+  - {id: CUS-001, domain: customer, target: src_customer, quality_dimension: completeness, severity: Critical, threshold: zero_failures, test: customer_id_not_null, affected_products: [mart_executive_kpi_monthly, mart_customer_activity_monthly]}
+  - {id: CUS-002, domain: customer, target: src_customer, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: current_customer_id_unique, affected_products: [mart_executive_kpi_monthly, mart_customer_activity_monthly]}
+  - {id: CUS-003, domain: customer, target: src_customer, quality_dimension: validity, severity: High, threshold: max_failure_rate_0_1pct, test: customer_status_allowed, affected_products: [mart_customer_activity_monthly]}
+  - {id: CUS-004, domain: customer, target: src_customer, quality_dimension: consistency, severity: High, threshold: max_failure_rate_0_1pct, test: customer_dates_valid, affected_products: [mart_customer_activity_monthly]}
+  - {id: CUS-005, domain: customer, target: src_customer_segment_history, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: segment_periods_do_not_overlap, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly, mart_customer_activity_monthly, mart_channel_adoption_monthly]}
+
+  - {id: ACC-001, domain: account, target: src_account, quality_dimension: completeness, severity: Critical, threshold: zero_failures, test: account_id_not_null, affected_products: [mart_executive_kpi_monthly, mart_branch_performance_monthly]}
+  - {id: ACC-002, domain: account, target: src_account, quality_dimension: referential_integrity, severity: Critical, threshold: zero_failures, test: customer_reference_exists, affected_products: [mart_executive_kpi_monthly, mart_customer_activity_monthly]}
+  - {id: ACC-003, domain: account, target: src_account, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: account_lifecycle_dates_valid, affected_products: [mart_executive_kpi_monthly]}
+  - {id: ACC-004, domain: account, target: src_daily_account_balance, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: account_date_currency_grain_unique, affected_products: [mart_executive_kpi_monthly, mart_branch_performance_monthly]}
+  - {id: ACC-005, domain: account, target: src_daily_account_balance, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: balance_within_account_lifecycle, affected_products: [mart_executive_kpi_monthly]}
+  - {id: ACC-006, domain: account, target: src_daily_account_balance, quality_dimension: validity, severity: Critical, threshold: zero_failures, test: currency_valid_and_matches_account, affected_products: [mart_executive_kpi_monthly]}
+  - {id: ACC-007, domain: account, target: src_account_branch_history, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: account_branch_periods_do_not_overlap, affected_products: [mart_branch_performance_monthly]}
+  - {id: ACC-008, domain: account, target: src_account, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: account_id_unique, affected_products: [mart_executive_kpi_monthly, mart_branch_performance_monthly]}
+
+  - {id: LOA-001, domain: loan, target: src_loan, quality_dimension: completeness, severity: Critical, threshold: zero_failures, test: loan_id_not_null, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly]}
+  - {id: LOA-002, domain: loan, target: src_loan, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: loan_id_unique, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly]}
+  - {id: LOA-003, domain: loan, target: src_loan, quality_dimension: referential_integrity, severity: Critical, threshold: zero_failures, test: loan_customer_exists, affected_products: [mart_portfolio_quality_monthly]}
+  - {id: LOA-004, domain: loan, target: src_loan, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: disbursement_not_after_maturity, affected_products: [mart_portfolio_quality_monthly]}
+  - {id: LOA-005, domain: loan, target: src_loan_installment, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: loan_installment_grain_unique, affected_products: [mart_portfolio_quality_monthly]}
+  - {id: LOA-006, domain: loan, target: src_loan_installment, quality_dimension: validity, severity: Critical, threshold: zero_failures, test: scheduled_amounts_nonnegative, affected_products: [mart_portfolio_quality_monthly]}
+  - {id: LOA-007, domain: loan, target: src_loan_payment_allocation, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: payment_allocation_grain_unique, affected_products: [mart_portfolio_quality_monthly]}
+  - {id: LOA-008, domain: loan, target: src_loan_payment_allocation, quality_dimension: reconciliation, severity: Critical, threshold: money_original, test: payment_equals_allocations, affected_products: [mart_portfolio_quality_monthly]}
+  - {id: LOA-009, domain: loan, target: src_loan_payment, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: payment_not_before_disbursement, affected_products: [mart_portfolio_quality_monthly]}
+  - {id: LOA-010, domain: loan, target: fact_loan_snapshot_monthly, quality_dimension: validity, severity: Critical, threshold: zero_failures, test: outstanding_principal_nonnegative, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly]}
+  - {id: LOA-011, domain: loan, target: fact_loan_snapshot_monthly, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: npl_is_subset_of_par30, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly]}
+
+  - {id: TRX-001, domain: transaction, target: src_transaction, quality_dimension: completeness, severity: Critical, threshold: zero_failures, test: transaction_id_not_null, affected_products: [mart_customer_activity_monthly, mart_channel_adoption_monthly]}
+  - {id: TRX-002, domain: transaction, target: src_transaction, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: transaction_id_unique, affected_products: [mart_customer_activity_monthly, mart_channel_adoption_monthly]}
+  - {id: TRX-003, domain: transaction, target: src_transaction, quality_dimension: timeliness, severity: High, threshold: max_failure_rate_0_1pct, test: transaction_not_future_dated, affected_products: [mart_customer_activity_monthly, mart_channel_adoption_monthly]}
+  - {id: TRX-004, domain: transaction, target: src_transaction, quality_dimension: validity, severity: High, threshold: max_failure_rate_0_1pct, test: transaction_status_allowed, affected_products: [mart_channel_adoption_monthly]}
+  - {id: TRX-005, domain: transaction, target: src_transaction, quality_dimension: validity, severity: High, threshold: max_failure_rate_0_1pct, test: gross_amount_nonnegative, affected_products: [mart_channel_adoption_monthly]}
+  - {id: TRX-006, domain: transaction, target: src_transaction, quality_dimension: referential_integrity, severity: Critical, threshold: zero_failures, test: customer_transaction_account_exists, affected_products: [mart_customer_activity_monthly, mart_channel_adoption_monthly]}
+  - {id: TRX-007, domain: transaction, target: src_transaction, quality_dimension: completeness, severity: Critical, threshold: zero_failures, test: customer_initiated_has_customer, affected_products: [mart_customer_activity_monthly]}
+  - {id: TRX-008, domain: transaction, target: src_transaction, quality_dimension: referential_integrity, severity: Critical, threshold: zero_failures, test: channel_valid_at_event_time, affected_products: [mart_channel_adoption_monthly]}
+  - {id: TRX-009, domain: transaction, target: src_transaction, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: reversal_original_exists_and_matches, affected_products: [mart_customer_activity_monthly, mart_channel_adoption_monthly]}
+
+  - {id: REF-001, domain: reference, target: src_product, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: product_periods_do_not_overlap, affected_products: [dependent_domain_marts]}
+  - {id: REF-002, domain: reference, target: src_branch, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: branch_periods_do_not_overlap, affected_products: [mart_branch_performance_monthly]}
+  - {id: REF-003, domain: reference, target: src_channel, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: channel_periods_do_not_overlap, affected_products: [mart_channel_adoption_monthly]}
+  - {id: REF-004, domain: reference, target: src_transaction_type, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: transaction_type_periods_do_not_overlap, affected_products: [mart_customer_activity_monthly, mart_channel_adoption_monthly]}
+  - {id: REF-005, domain: reference, target: src_fx_rate, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: fx_rate_grain_unique, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly, mart_channel_adoption_monthly]}
+  - {id: REF-006, domain: reference, target: src_fx_rate, quality_dimension: validity, severity: Critical, threshold: zero_failures, test: fx_rate_positive, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly, mart_channel_adoption_monthly]}
+  - {id: REF-007, domain: reference, target: src_fx_rate, quality_dimension: consistency, severity: Critical, threshold: rate_precision, test: try_to_try_rate_equals_one, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly, mart_channel_adoption_monthly]}
+  - {id: REF-008, domain: reference, target: src_fx_rate, quality_dimension: timeliness, severity: Critical, threshold: zero_failures, test: fallback_rate_age_lte_five_days, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly, mart_channel_adoption_monthly]}
+  - {id: REF-009, domain: reference, target: external_indicator_sources, quality_dimension: completeness_validity, severity: High, threshold: max_failure_rate_0_1pct, test: indicator_metadata_consistent, affected_products: [mart_sector_context_monthly]}
+
+  - {id: DWH-001, domain: warehouse, target: scd_type_2_dimensions, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: one_current_row_per_business_key, affected_products: [dependent_domain_marts]}
+  - {id: DWH-002, domain: warehouse, target: scd_type_2_dimensions, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: effective_periods_valid_and_nonoverlapping, affected_products: [dependent_domain_marts]}
+  - {id: DWH-003, domain: warehouse, target: all_facts, quality_dimension: uniqueness, severity: Critical, threshold: zero_failures, test: approved_fact_grain_unique, affected_products: [dependent_domain_marts]}
+  - {id: DWH-004, domain: warehouse, target: all_facts, quality_dimension: referential_integrity, severity: Critical, threshold: zero_failures, test: critical_foreign_keys_resolved, affected_products: [dependent_domain_marts]}
+  - {id: DWH-005, domain: warehouse, target: monetary_facts, quality_dimension: accuracy_proxy, severity: Critical, threshold: money_try, test: try_amount_matches_original_times_rate, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly, mart_channel_adoption_monthly]}
+  - {id: DWH-006, domain: warehouse, target: fact_loan_snapshot_monthly, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: dpd_bucket_par_npl_consistent, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly]}
+  - {id: DWH-007, domain: warehouse, target: mart_portfolio_quality_monthly, quality_dimension: consistency, severity: Critical, threshold: zero_failures, test: written_off_excluded_from_active_gross_denominator, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly]}
+
+  - {id: FRE-001, domain: freshness, target: src_daily_account_balance, quality_dimension: timeliness, severity: Critical, threshold: expected_business_date, test: latest_balance_date_meets_schedule, affected_products: [mart_executive_kpi_monthly, mart_branch_performance_monthly]}
+  - {id: FRE-002, domain: freshness, target: src_transaction, quality_dimension: timeliness, severity: High, threshold: expected_business_date, test: transaction_cutoff_met, affected_products: [mart_customer_activity_monthly, mart_channel_adoption_monthly]}
+  - {id: FRE-003, domain: freshness, target: fact_loan_snapshot_monthly, quality_dimension: timeliness, severity: Critical, threshold: latest_closed_month, test: latest_closed_month_available, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly]}
+  - {id: FRE-004, domain: freshness, target: fact_external_indicator_observation, quality_dimension: timeliness, severity: High, threshold: source_schedule, test: indicator_source_schedule_met, affected_products: [mart_sector_context_monthly]}
+
+  - {id: REC-001, domain: reconciliation, target: raw_to_staging, quality_dimension: reconciliation, severity: Critical, threshold: exact_count, test: raw_equals_accepted_plus_quarantined, affected_products: [dependent_domain_marts]}
+  - {id: REC-002, domain: reconciliation, target: balance_source_to_fact, quality_dimension: reconciliation, severity: Critical, threshold: money_original, test: balance_totals_match_by_date_currency, affected_products: [mart_executive_kpi_monthly, mart_branch_performance_monthly]}
+  - {id: REC-003, domain: reconciliation, target: transaction_source_to_fact, quality_dimension: reconciliation, severity: Critical, threshold: exact_count, test: transaction_count_and_signed_amount_match, affected_products: [mart_customer_activity_monthly, mart_channel_adoption_monthly]}
+  - {id: REC-004, domain: reconciliation, target: loan_source_to_snapshot, quality_dimension: reconciliation, severity: Critical, threshold: money_try, test: month_end_principal_totals_match, affected_products: [mart_executive_kpi_monthly, mart_portfolio_quality_monthly]}
+  - {id: REC-005, domain: reconciliation, target: payment_to_allocation_fact, quality_dimension: reconciliation, severity: Critical, threshold: money_original, test: payment_and_allocation_totals_match, affected_products: [mart_portfolio_quality_monthly]}
+  - {id: REC-006, domain: reconciliation, target: fact_to_mart, quality_dimension: reconciliation, severity: Critical, threshold: ratio_precision, test: kpi_numerator_denominator_and_value_match, affected_products: [dependent_domain_marts]}
+  - {id: REC-007, domain: reconciliation, target: mart_to_power_bi, quality_dimension: reconciliation, severity: Critical, threshold: measure_specific, test: golden_sql_and_dax_match, affected_products: [power_bi_release]}
+
+  - {id: MET-001, domain: metadata, target: data_dictionary, quality_dimension: completeness, severity: Medium, threshold: warning_only, test: published_fields_have_business_definition, affected_products: [documentation_quality]}
+  - {id: MET-002, domain: metadata, target: kpi_catalog, quality_dimension: completeness, severity: Medium, threshold: warning_only, test: kpis_have_business_and_technical_owner, affected_products: [documentation_quality]}
+  - {id: MET-003, domain: metadata, target: published_marts, quality_dimension: completeness, severity: Medium, threshold: warning_only, test: source_label_and_last_trusted_refresh_visible, affected_products: [power_bi_release]}

@@ -1,0 +1,34 @@
+EVALUATE
+SELECTCOLUMNS (
+    FILTER (
+        'Sentetik Yönetici Yayını',
+        'Sentetik Yönetici Yayını'[Banka kaynağı] = "SYN-REC007-KPI008-GROWTH"
+    ),
+    "bank_source", 'Sentetik Yönetici Yayını'[Banka kaynağı],
+    "fx_source", 'Sentetik Yönetici Yayını'[Kur kaynağı],
+    "latest_decision", 'Sentetik Yönetici Yayını'[Son karar],
+    "trusted_as_of_date", 'Sentetik Yönetici Yayını'[Güvenilir tarih],
+    "previous_trusted_as_of_date", 'Sentetik Yönetici Yayını'[Önceki güvenilir tarih],
+    "current_deposits_try", [Toplam Mevduat (TRY)],
+    "previous_deposits_try", [Önceki Mevduat Bakiyesi (TRY)],
+    "deposits_change_try", [Aylık Mevduat Bakiye Değişimi (TRY)],
+    "deposit_growth", [Aylık Mevduat Büyümesi],
+    "current_loans_try", [Cari Kredi Bakiyesi (TRY)],
+    "previous_loans_try", [Önceki Kredi Bakiyesi (TRY)],
+    "loans_change_try", [Aylık Kredi Bakiye Değişimi (TRY)],
+    "loan_growth", [Aylık Kredi Büyümesi]
+)
+ORDER BY [fx_source]
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "fixture_row_count", COUNTROWS ( 'Sentetik Yönetici Yayını' ),
+        "fixture_fx_source_count", DISTINCTCOUNT ( 'Sentetik Yönetici Yayını'[Kur kaynağı] ),
+        "multi_pair_deposits_change_try", [Aylık Mevduat Bakiye Değişimi (TRY)],
+        "multi_pair_deposit_growth", [Aylık Mevduat Büyümesi],
+        "multi_pair_loans_change_try", [Aylık Kredi Bakiye Değişimi (TRY)],
+        "multi_pair_loan_growth", [Aylık Kredi Büyümesi]
+    ),
+    'Sentetik Yönetici Yayını'[Banka kaynağı] = "SYN-REC007-KPI008-GROWTH"
+)
