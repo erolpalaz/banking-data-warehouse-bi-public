@@ -5,8 +5,8 @@
 
 updated_at: "2026-12-08"
 
-stage_tr: "Public portföy için kurulum kılavuzu ve Power BI örnekleri"
-stage_en: "Setup guide and Power BI examples for the public portfolio"
+stage_tr: "KPI-003 portföy vakası: bloke ay sonundan güvenilir Power BI oranına"
+stage_en: "KPI-003 portfolio case study: from a blocked close to the trusted Power BI ratio"
 
 # Verified against live disk artifacts by scripts/sync_status_docs.py --check
 latest_migration: "047_sector_trusted_observations.sql"
@@ -174,12 +174,10 @@ summary_en: >-
   52 rows, 486 fields, and 16 aggregate checks. Four synthetic report screenshots were captured.
 
 next_step_tr: >-
-  Portföy vaka anlatımında veri kaynağından Power BI’a giden hattı ve güvenilir yayın kararını
-  bir sentetik senaryo üzerinden özetle.
+  Portföy sunumunda KPI-003 sentetik vakasıyla yayın kararını ve Power BI sonucunu göster.
 
 next_step_en: >-
-  Summarize the path from source data to Power BI and the trusted publication decision
-  in a portfolio case study using one synthetic scenario.
+  Use the synthetic KPI-003 case in the portfolio walkthrough to demonstrate the publication decision and Power BI result.
 
 verification:
   recorded_date: "2026-12-08"

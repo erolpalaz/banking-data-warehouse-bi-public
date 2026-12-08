@@ -3,7 +3,7 @@
 ## Current stage
 
 <!-- status-sync:start -->
-**Public portföy için kurulum kılavuzu ve Power BI örnekleri** *(Güncelleme: 2026-12-08 · Son migrasyon: `047_sector_trusted_observations.sql`, toplam 46 migrasyon, 10 dbt modeli, 26 tekil dbt testi.)*
+**KPI-003 portföy vakası: bloke ay sonundan güvenilir Power BI oranına** *(Güncelleme: 2026-12-08 · Son migrasyon: `047_sector_trusted_observations.sql`, toplam 46 migrasyon, 10 dbt modeli, 26 tekil dbt testi.)*
 
 11 boyut (para birimi, sentetik tarih, kanal, işlem türü, ürün, şube, müşteri, hesap, kredi, kalite kuralı ve gösterge tanımı), 7 fact tablosu (`fact_fx_rate_daily`, `fact_account_balance_daily`, `fact_transaction`, `fact_loan_snapshot_monthly`, `fact_loan_payment_allocation`, `fact_external_indicator_observation`, `fact_data_quality_result`), 10 dbt KPI görünümü (`KPI-001`–`KPI-010`), staging–fact (`REC-002`–`REC-005`) ile 10/10 fact–mart (`REC-006`) mutabakatları tamamlandı. Altı sentetik mart için çapraz kaynak yayın kararı ve son güvenilir sürüm bağlantısı var (sektör, kanal benimseme, müşteri aktivitesi, kredi portföyü kalitesi, yönetici KPI ve şube performansının finansal kısmı). Şube yayını bloke olduğunda KPI-010, engelleyici kalite sonucunu göstermeye devam eder. Power BI proje dosyaları yönetici yayın durumunu kaynak çifti düzeyinde rapora bağlar. REC-007 yayın durumu için iki sentetik satır açık Power BI Desktop modelinde SQL ve DAX arasında altı alanın tamamında eşleşti. Desktop yenilemesi ve iki görsel satır kullanıcı tarafından doğrulandı. KPI-001 Toplam Mevduat son güvenilir bakiye snapshot'ına bağlı. İki sentetik senaryoda Desktop tablosu ve SQL/DAX mutabakatı ilk blokta boş tutarı, sonraki blokta 125,10 TRY tutarını doğruladı. KPI-002 Brüt Kredi Bakiyesi son güvenilir ay sonu kredi snapshot'ına bağlı. İzole SQL ve yenilenen Desktop modeli iki sentetik satırın beş alanında eşleşti. Rapor tablosu ilk blokta boş tutarı ve sonraki blokta 275,25 TRY tutarını gösterdi. KPI-003 Kredi/Mevduat Oranı aynı kaynak çifti ve güvenilir ay sonunun iki tutarını kullanır. Yenilenen Desktop modeli ve izole SQL altı sentetik senaryoda eşleşti. Sonraki blokta rapor %137,63 gösterdi. İlk blokta, eksik tutarda, ay sonu uyuşmazlığında ve sıfır mevduatta oran boş. KPI-004 PAR30, son güvenilir ay sonu kredi snapshot'ındaki en az 30 gün gecikmiş aktif, terkin edilmemiş kredilerin kalan anaparasını brüt kredi bakiyesine böler. İzole SQL ve yenilenen Desktop DAX motoru üç sentetik senaryoda eşleşti. İlk blokta oran boş, 31 Ekim 2025 için %0 ve 30 Kasım 2025 için %25 görüldü. KPI-005 NPL, son güvenilir ay sonu kredi snapshot'ındaki en az 90 gün gecikmiş aktif, terkin edilmemiş kredilerin kalan anaparasını aynı portföyün brüt kredi bakiyesine böler. İzole SQL ve yenilenen Desktop DAX motoru üç sentetik senaryoda eşleşti. İlk blokta oran boş, güvenilir ekim portföyünde %0 ve kasım portföyünde %25 görüldü. KPI-006 Aktif Müşteri, banka kaynağı başına güvenilir işlem yüküne kadar olan kayıtları kullanır. Güvenilir tarih dahil son 30 takvim günündeki uygun ve o tarihe kadar ters çevrilmemiş işlemlerin tekil müşterilerini sayar. İzole SQL ve yenilenen Power BI Desktop üç sentetik satırda eşleşti. İlk blok boş, sonraki blokta önceki güvenilir değer 1, güvenilir işlem penceresinde uygun müşteri kalmadığında değer 0. KPI-007 Dijital İşlem Oranı, güvenilir kanal yayınının ay başından güvenilir tarihe kadarki uygun dijital işlemlerini tüm uygun işlemlere böler. Güvenilir tarihe kadar terslenen işlemler çıkarılır. Temiz kurulumda izole SQL ve yenilenen Desktop DAX beş sentetik satırda ve 45 alanda eşleşti. DAX sonucu ilk blokta boş, önceki güvenilir yayında %50, yalnızca dijital olmayan işlemde %0 ve sıfır paydada boş oran döndürdü.
 KPI-008 Aylık Bakiye Büyümesi, aynı banka ve kur kaynağının güvenilir cari ay sonunu ve hemen önceki takvim ay sonunu ayrı mevduat ve kredi serilerinde karşılaştırır. İzole SQL ve yenilenen Power BI Desktop yedi sentetik satırda ve 91 alanda eşleşti. Sonraki blokta mevduat büyümesi %50, kredi büyümesi %25. Önceki bakiye eksik veya sıfırsa oran boş.
@@ -16,7 +16,7 @@ Public 224e6f8 snapshot’ı Windows’ta ayrı klon, Python 3.12 ortamları ve 
 
 - **Son kaydedilen doğrulama (2026-12-08, `047_sector_trusted_observations.sql`):** İzole `postgres-test:55432` üzerinde tam entegrasyon paketi **161/161** (`0` atlama), dbt build **10 görünüm** ve **87/87 veri testi** geçti.
 - **181 günlük prova kaydı:** WF-1 181 günlük kullanıcı provası (15 kaynak, 1.815 snapshot, 368.369 kabul, 0 karantina, replay'de 0 yeni raw/boyut satırı ve 7 as-of sorgusunda 0 yetim/çoklu eşleşme) önceki kanıt olarak korunur; son dilimlerde yeniden başlatılmadı.
-- **Sıradaki adım:** Portföy vaka anlatımında veri kaynağından Power BI’a giden hattı ve güvenilir yayın kararını bir sentetik senaryo üzerinden özetle.
+- **Sıradaki adım:** Portföy sunumunda KPI-003 sentetik vakasıyla yayın kararını ve Power BI sonucunu göster.
 <!-- status-sync:end -->
 
 ## Gösterge tanımı boyutu
@@ -1167,6 +1167,17 @@ Sentetik şube performansı regresyonu, yeni şube çekiminin `REF-002` sonucu a
 - Belge güncellemesi, kurulum kılavuzunu, eşitlenen durum belgelerini ve dört sentetik Power BI ekran görüntüsünü içerir. Görseller Şube Performansı, Kredi Portföyü Kalitesi, Sektör Karşılaştırması ve Veri Kalitesi sayfalarının rapor alanlarını gösterir.
 - Entegrasyon, dbt ve SQL/DAX sonuçları, public kök commit `224e6f8` üzerinde yapılan Windows doğrulamasına aittir. Bu güncellemenin doğrulama kapsamı dosya envanteri, görseller, README bağlantıları ve durum belgeleridir.
 - Yayın adayında README’nin 63 göreli yolu ve 3 durum belgesi testi doğrulandı. Dört PNG’de metin veya EXIF bölümü bulunmadı.
+
+## Portföy vakası · Bloke ay sonunda güvenilir kredi/mevduat oranı
+
+- İngilizce README ve Türkçe proje anlatımı, KPI-003 REC-007 senaryosuyla raw, staging, fact, yayın kararı ve Power BI bağlantısını izler. 31 Aralık 2025 blokajında rapor güvenilir 30 Kasım kapanışından %137,63 gösterir. Güvenilir kararın bulunmadığı ilk blokta oran boştur.
+- Senaryo karar kayıtlarını doğrudan ekler. Önceki SQL–Desktop mutabakatı, kararların rapora yansıması için referanstır.
+- Bu belge diliminde üç durum belgesi testi ve senkronizasyon kontrolü geçti. KPI-003 SQL senaryosu, dbt, Power BI Desktop ve 181 günlük prova yeniden çalıştırılmadı.
+
+## KPI-003 portföy vakası · Geçmişsiz belge yayın adayı
+
+- Geçmişsiz arşiv public `73e772f` tabanından hazırlandı. İngilizce README, Türkçe vaka anlatımı ve iki durum belgesi bu dilimin dört dosyalık farkıdır.
+- 265 dosya SHA-256 envanteriyle eşleşti ve 75 göreli bağlantı doğrulandı. Arşivden çıkarılan ağaçta sözleşme ve durum kontrolleri geçti. Çevrimdışı testte 84 test geçti, 77 PostgreSQL testi atlandı. SQL–Desktop, dbt, tam entegrasyon ve 181 günlük prova sonuçları önceki kanıt olarak kalır.
 
 ## Completed Week 1 design gate
 
