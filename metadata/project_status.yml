@@ -5,8 +5,8 @@
 
 updated_at: "2026-12-08"
 
-stage_tr: "Geçmişsiz GitHub portföy snapshot’ı"
-stage_en: "History-free GitHub portfolio snapshot"
+stage_tr: "Public portföy için kurulum kılavuzu ve Power BI örnekleri"
+stage_en: "Setup guide and Power BI examples for the public portfolio"
 
 # Verified against live disk artifacts by scripts/sync_status_docs.py --check
 latest_migration: "047_sector_trusted_observations.sql"
@@ -47,8 +47,9 @@ summary_tr: >-
   sonraki blokta önceki güvenilir değer 1, güvenilir işlem penceresinde uygun müşteri kalmadığında değer 0.
   KPI-007 Dijital İşlem Oranı, güvenilir kanal yayınının ay başından güvenilir tarihe kadarki
   uygun dijital işlemlerini tüm uygun işlemlere böler. Güvenilir tarihe kadar terslenen işlemler çıkarılır.
-  İzole SQL ve yenilenen Desktop DAX dört sentetik satırda eşleşti. Kanal benimseme raporu ilk blokta
-  boş, önceki güvenilir yayında %50, yalnızca dijital olmayan işlemde %0 ve sıfır paydada boş oran gösterdi.
+  Temiz kurulumda izole SQL ve yenilenen Desktop DAX beş sentetik satırda ve 45 alanda eşleşti.
+  DAX sonucu ilk blokta boş, önceki güvenilir yayında %50, yalnızca dijital olmayan işlemde %0
+  ve sıfır paydada boş oran döndürdü.
 
   KPI-008 Aylık Bakiye Büyümesi, aynı banka ve kur kaynağının güvenilir cari ay sonunu ve
   hemen önceki takvim ay sonunu ayrı mevduat ve kredi serilerinde karşılaştırır.
@@ -86,10 +87,10 @@ summary_tr: >-
   İzole SQL ve yenilenen Power BI Desktop üç sentetik satırda ve 51 alanda eşleşti.
   Sonraki blokta makro 5,25 ve sektör 3,75 değerleri korundu. Bloke sektör revizyonu dışarıda kaldı.
 
-  Geçmişsiz teslim adayı 260 kaynak dosyası içerir. Çevrimdışı koşuda 84 test geçti ve 77 veritabanı testi
-  atlandı. Mevcut izole postgres-test hizmetiyle ayrı aday kopyasında dbt 87/87 ve 14 REC-007 hazırlık
-  komutu geçti. Yenilenen Desktop 14 DAX sorgusunu çalıştırdı. Yönetici yayın durumu ve sektör
-  sonuçları izole SQL ile 5 satırda 63 alanda eşleşti.
+  Public 224e6f8 snapshot’ı Windows’ta ayrı klon, Python 3.12 ortamları ve boş postgres-test
+  volume’ü ile yeniden üretildi. Tam entegrasyon 161/161, dbt 87/87 ve REC-007 hazırlık komutları
+  14/14 geçti. Yenilenen Desktop ile izole SQL 52 satırda, 486 alanda ve 16 toplam denetiminde
+  eşleşti. Dört sentetik rapor ekran görüntüsü hazırlandı.
 
 summary_en: >-
   Completed 11 dimensions (currency, synthetic date, channel, transaction type, product, branch,
@@ -127,7 +128,8 @@ summary_en: >-
   block, one customer retained on a later block, and zero when the trusted window had no eligible customers.
   KPI-007 Digital Transaction Ratio divides eligible digital transactions by all eligible transactions
   from the start of the trusted publication month through its as-of date. Transactions reversed by that date are excluded.
-  Isolated SQL and refreshed Desktop DAX matched four synthetic rows. The channel adoption report displayed
+  The clean reproduction matched five synthetic rows and 45 fields between isolated SQL and refreshed Desktop DAX.
+  The DAX result returned
   a blank on the first block, 50% from the retained publication, 0% with only non-digital activity and a blank with a zero denominator.
 
   KPI-008 Monthly Balance Growth compares trusted balances for consecutive calendar month-ends
@@ -166,22 +168,21 @@ summary_en: >-
   Isolated SQL and refreshed Power BI Desktop matched across three synthetic rows and 51 fields.
   The later block retained the macro value of 5.25 and the sector value of 3.75. The blocked sector revision was excluded.
 
-  The history-free release candidate contains 260 source files. Offline verification passed 84 tests
-  and skipped 77 database tests. A separate reproduction copy passed 87 dbt tests and 14 REC-007
-  fixture commands against the existing isolated postgres-test service. The refreshed Desktop model
-  ran all 14 DAX queries. The executive publication status and sector results matched isolated SQL
-  across 5 rows and 63 fields.
+  The public snapshot at 224e6f8 was reproduced on Windows in a fresh clone with new Python 3.12
+  environments and an empty postgres-test volume. All 161 integration tests, 87 dbt data tests,
+  and 14 REC-007 fixture commands passed. Refreshed Desktop DAX matched isolated SQL across
+  52 rows, 486 fields, and 16 aggregate checks. Four synthetic report screenshots were captured.
 
 next_step_tr: >-
-  Portföy snapshot’ının temiz bir kurulumda yeniden üretimini doğrula ve Power BI sayfalarının
-  sentetik sonuçlarını belgelemek için örnek ekran görüntüleri hazırla.
+  Portföy vaka anlatımında veri kaynağından Power BI’a giden hattı ve güvenilir yayın kararını
+  bir sentetik senaryo üzerinden özetle.
 
 next_step_en: >-
-  Verify reproducibility from a clean setup and capture example Power BI screenshots
-  that document synthetic results.
+  Summarize the path from source data to Power BI and the trusted publication decision
+  in a portfolio case study using one synthetic scenario.
 
 verification:
-  recorded_date: "2026-12-07"
+  recorded_date: "2026-12-08"
   recorded_migration: "047_sector_trusted_observations.sql"
   integration_passed: 161
   integration_skipped: 0

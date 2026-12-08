@@ -1,8 +1,12 @@
-# Yerel Kurulum ve Test — Windows / Linux
+# Yerel Kurulum ve Test — Windows / Linux / macOS
 
 ## Gereksinim ve kapsam
 
-Python 3.11 veya üzeri ve proje sanal ortamı gerekir. PostgreSQL entegrasyon testleri ayrıca Docker Engine ve Compose v2 (Windows'ta Docker Desktop) kullanır. Tarihli test sonuçları ve ayrılmış veritabanındaki doğrulamalar proje kökündeki `PROJECT_STATUS.md` dosyasında kayıtlıdır.
+Paketin `pyproject.toml` dosyasında asgari Python sürümü 3.11’dir. Uçtan uca doğrulama için hem
+proje hem dbt ortamını Python 3.12 ile oluştur. Sabitlenmiş dbt bağımlılıkları
+Python 3.14 üzerinde başlatma sırasında hata verir. PostgreSQL entegrasyon
+testleri ayrıca Docker Engine ve Compose v2 (Windows'ta Docker Desktop)
+kullanır. Tarihli doğrulama sonuçları `PROJECT_STATUS.md` dosyasındadır.
 
 ## Windows PowerShell
 
@@ -26,9 +30,12 @@ docker compose up -d --wait postgres
 .\.venv\Scripts\python.exe scripts\run_tests.py
 ```
 
-Yalnızca ayrı test servisi için:
+Entegrasyon testleri dbt görünümlerini de kurup sınar. Önce ayrı dbt ortamını
+oluştur, ardından test servisini başlat:
 
 ```powershell
+py -3.12 -m venv dbt/.venv
+.\dbt\.venv\Scripts\python.exe -m pip install -r dbt/requirements.txt
 docker compose --profile test up -d --wait postgres-test
 .\.venv\Scripts\python.exe scripts\run_tests.py --integration
 ```
@@ -42,14 +49,20 @@ Varsayılan çalıştırıcı `BANKING_ALLOW_DB_TESTS` ve `BANKING_TEST_DSN` de�
 
 ## Linux / macOS
 
+Aşağıdaki komutlar Linux ve macOS için uyarlanmıştır. Temiz kurulum doğrulaması
+Windows üzerinde yapıldı.
+
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 cp -n .env.example .env
 # Fill both local passwords in .env without committing it.
 docker compose up -d --wait postgres
+.venv/bin/python -m banking_dw.cli check-db
 .venv/bin/python -m banking_dw.cli migrate
 .venv/bin/python scripts/run_tests.py
+python3.12 -m venv dbt/.venv
+dbt/.venv/bin/python -m pip install -r dbt/requirements.txt
 docker compose --profile test up -d --wait postgres-test
 .venv/bin/python scripts/run_tests.py --integration
 ```
@@ -66,7 +79,7 @@ python -m banking_dw.cli ingest --source SYNTHETIC_CRM --dataset src_customer --
 ```
 
 Beklenen sıra: SUCCEEDED (2 satır), SUCCEEDED (2 satır), REPLAYED (0 yeni satır).
-Bu **beklenen** sonuçtur; bu oturumda DB üzerinde gözlemlenmiş çıktı değildir.
+Bu değerler küçük örneğin beklenen çıktısını tarif eder.
 
 `sql/examples/source_history.sql` sorgularıyle iki günün şehir kodu farkını,
 raw sayımlarını ve audit durumunu inceleyebilirsin.
