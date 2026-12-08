@@ -129,7 +129,7 @@ def render_readme_status_block(status: dict, live: dict[str, object]) -> str:
         "",
         f"- **Last recorded verification ({v['recorded_date']}, `{v['recorded_migration']}`):** Against isolated `postgres-test` on port `55432`, the full integration suite passed **{v['integration_passed']}/{v['integration_passed']}** (`{v['integration_skipped']}` skipped) and dbt built **{v['dbt_models_built']} views** with **{v['dbt_data_tests_passed']}/{v['dbt_data_tests_passed']} data tests** passing.",
         "- **Quick verification.** Run `python scripts/verify_dw_gate.py --quick` (runs Week 1 contract checks, offline unit tests including status-doc drift checks, and isolated PostgreSQL integration tests when `postgres-test:55432` is reachable).",
-        f"- **Full rehearsal (historical evidence).** Run `python scripts/verify_dw_gate.py --full-rehearsal`. {v['rehearsal_181d_note_en'].strip()}",
+        f"- **Full rehearsal.** Run `python scripts/verify_dw_gate.py --full-rehearsal`. {v['rehearsal_181d_note_en'].strip()}",
         f"- **Next step:** {status['next_step_en'].strip()}",
         END_MARKER,
     ]

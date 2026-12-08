@@ -440,10 +440,11 @@
             "source": {
               "type": "m",
               "expression": [
-                "let",
-                "    Source = PostgreSQL.Database(\"localhost:55432\", \"banking_dw_test\"),",
-                "    TrustedChannel = Source{[Schema=\"audit\", Item=\"channel_trusted_kpi\"]}[Data]",
-                "in Table.SelectColumns(TrustedChannel, {\"bank_source\", \"fx_source\", \"latest_decision\", \"latest_as_of_date\", \"trusted_as_of_date\", \"freshness_warning\", \"digital_transaction_count\", \"eligible_transaction_count\", \"eligible_transaction_amount_try\"})"
+                "PostgreSQL.Database(",
+                "    \"localhost:55432\",",
+                "    \"banking_dw_test\",",
+                "    [Query = \"SELECT bank_source, fx_source, latest_decision, latest_as_of_date, trusted_as_of_date, freshness_warning, digital_transaction_count, eligible_transaction_count, eligible_transaction_amount_try FROM audit.channel_trusted_kpi\"]",
+                ")"
               ]
             }
           }
