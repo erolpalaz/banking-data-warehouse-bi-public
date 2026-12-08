@@ -5,8 +5,8 @@
 
 updated_at: "2026-12-08"
 
-stage_tr: "KPI-003 portföy vakası: bloke ay sonundan güvenilir Power BI oranına"
-stage_en: "KPI-003 portfolio case study: from a blocked close to the trusted Power BI ratio"
+stage_tr: "Sentetik KPI-003 yayın senaryosu Power BI Desktop’ta doğrulandı"
+stage_en: "Synthetic KPI-003 publication scenario verified in Power BI Desktop"
 
 # Verified against live disk artifacts by scripts/sync_status_docs.py --check
 latest_migration: "047_sector_trusted_observations.sql"
@@ -92,6 +92,13 @@ summary_tr: >-
   14/14 geçti. Yenilenen Desktop ile izole SQL 52 satırda, 486 alanda ve 16 toplam denetiminde
   eşleşti. Dört sentetik rapor ekran görüntüsü hazırlandı.
 
+  KPI-003 doğrulamasında izole SQL ile yenilenen Desktop DAX altı sentetik satır ve
+  54 alanda eşleşti. Filtreli rapor, 31 Aralık 2025 blokajında son güvenilir 30 Kasım
+  kapanışının %137,63 oranını ve ilk bloktaki boş oranı gösterdi.
+  İki yeni Desktop kopyasında ilk yenileme döngüsel başvuru hatası verdi;
+  aynı dosyadaki ikinci yenileme iki kopyada da başarılı oldu.
+  Tam entegrasyon paketi ve 181 günlük prova bu aşamada yeniden çalıştırılmadı.
+
 summary_en: >-
   Completed 11 dimensions (currency, synthetic date, channel, transaction type, product, branch,
   customer, account, loan, data-quality rule and indicator definition), 7 fact tables
@@ -173,11 +180,18 @@ summary_en: >-
   and 14 REC-007 fixture commands passed. Refreshed Desktop DAX matched isolated SQL across
   52 rows, 486 fields, and 16 aggregate checks. Four synthetic report screenshots were captured.
 
+  In the KPI-003 verification, isolated SQL and refreshed Desktop DAX matched
+  across six synthetic rows and 54 fields. The filtered report showed 137.63% from the
+  trusted 30 November close after the 31 December 2025 block and a blank ratio on the first block.
+  The first refresh in each of two fresh Desktop copies hit a cyclic reference error.
+  Retrying the refresh in each copy succeeded.
+  The full integration suite and 181-day rehearsal were not rerun in this stage.
+
 next_step_tr: >-
-  Portföy sunumunda KPI-003 sentetik vakasıyla yayın kararını ve Power BI sonucunu göster.
+  KPI-003 vaka kılavuzuyla sentetik raporu yeniden üret ve iki kaynak çiftinin sonuçlarını karşılaştır.
 
 next_step_en: >-
-  Use the synthetic KPI-003 case in the portfolio walkthrough to demonstrate the publication decision and Power BI result.
+  Follow the KPI-003 case guide to reproduce the synthetic report and compare the results for both source pairs.
 
 verification:
   recorded_date: "2026-12-08"
