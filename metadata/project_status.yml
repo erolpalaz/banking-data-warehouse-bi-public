@@ -3,10 +3,10 @@
 # `tests/test_status_docs_sync.py` fails automatically if migrations, dbt models/tests,
 # or rendered status blocks drift from this metadata.
 
-updated_at: "2026-12-08"
+updated_at: "2026-12-14"
 
-stage_tr: "Sentetik portföyün teknik kapanış doğrulaması tamamlandı"
-stage_en: "Synthetic portfolio closure checks passed"
+stage_tr: "Tamamlandı — v1.0 (Bakım modu)"
+stage_en: "Completed — v1.0 (Maintenance mode)"
 
 # Verified against live disk artifacts by scripts/sync_status_docs.py --check
 latest_migration: "047_sector_trusted_observations.sql"
@@ -196,10 +196,10 @@ summary_en: >-
   The internal cause of the cyclic reference remains unconfirmed.
 
 next_step_tr: >-
-  Sentetik raporu KPI-003 vaka kılavuzuyla yeniden üret ve iki kaynak çiftinin sonuçlarını karşılaştır.
+  Proje v1.0 tamamlandı (bakım modu). Sentetik raporu yerelde yeniden üretmek için kurulum kılavuzunu ve aşağıdaki KPI-003 vaka adımını izleyin.
 
 next_step_en: >-
-  Follow the KPI-003 case guide to reproduce the synthetic report and compare the two source pairs.
+  Project v1.0 is complete (maintenance mode). To reproduce the synthetic report locally, follow the setup guide and the KPI-003 case study below.
 
 verification:
   recorded_date: "2026-12-08"

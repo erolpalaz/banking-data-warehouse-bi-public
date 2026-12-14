@@ -1,0 +1,189 @@
+{
+  "commit": "9a2f59a99238588ec7175aaa88aa3d966c649de7",
+  "files": {
+    "001_raw_audit.sql": {
+      "sha256": "941baa1ca12e9df6bbc53e9ba3718b6ac3e947b6cbd9470b8ab40108d1e7c5cf",
+      "lf_sha256": "4108e0455ae67aed8cd816e1e776f8a4c76e3ea7aac52545f83030138baf90c7"
+    },
+    "002_as_of_snapshot.sql": {
+      "sha256": "65f5da1890c9ef81eb8562168ef415a54ac728a6084f7a7b69ba89772e1f47af",
+      "lf_sha256": "4661744f0f59c5cf959b819ae700620f1f4f6c8d0dbead2b7697c6d633bc10a2"
+    },
+    "003_typed_staging.sql": {
+      "sha256": "f78cb07d6ac62b1a02ae4828b0556fed0fac59c97db3a877ff486f938e44781f",
+      "lf_sha256": "f78cb07d6ac62b1a02ae4828b0556fed0fac59c97db3a877ff486f938e44781f"
+    },
+    "004_currency_dimension.sql": {
+      "sha256": "beeaef75b3728b1dd81d5ca2c075a88c25e819d8b22c850f61111b6a00039613",
+      "lf_sha256": "beeaef75b3728b1dd81d5ca2c075a88c25e819d8b22c850f61111b6a00039613"
+    },
+    "006_channel_dimension.sql": {
+      "sha256": "7014ece7f78d055c27b57a78640668105c25a8fb6fcf3cfcc0db9bcebcdcd300",
+      "lf_sha256": "7014ece7f78d055c27b57a78640668105c25a8fb6fcf3cfcc0db9bcebcdcd300"
+    },
+    "007_transaction_type_dimension.sql": {
+      "sha256": "7019d29fe362b96b2be805f7c3d6b4ef470070aecc41adbdc553116d77f06103",
+      "lf_sha256": "7019d29fe362b96b2be805f7c3d6b4ef470070aecc41adbdc553116d77f06103"
+    },
+    "008_synthetic_date_dimension.sql": {
+      "sha256": "13570ea7a900aaffd215cdbde24c7b6171834f737b3f24325948d723b863f699",
+      "lf_sha256": "13570ea7a900aaffd215cdbde24c7b6171834f737b3f24325948d723b863f699"
+    },
+    "009_product_dimension.sql": {
+      "sha256": "9834c107d86665d6504825d8fcdb4f52ad880739a05409e39467b17cd95e327d",
+      "lf_sha256": "9834c107d86665d6504825d8fcdb4f52ad880739a05409e39467b17cd95e327d"
+    },
+    "010_branch_dimension.sql": {
+      "sha256": "252ef30ef9bccab8f514825f74fb30a8bb97c8e45b9491c5ee743a877d7c7b8e",
+      "lf_sha256": "252ef30ef9bccab8f514825f74fb30a8bb97c8e45b9491c5ee743a877d7c7b8e"
+    },
+    "011_customer_dimension.sql": {
+      "sha256": "9d850ccd728bef0119392e6c1f7c1656a650e2e2985f5124234719cf61ec094a",
+      "lf_sha256": "9d850ccd728bef0119392e6c1f7c1656a650e2e2985f5124234719cf61ec094a"
+    },
+    "012_account_dimension.sql": {
+      "sha256": "016add09e9e244b94bd2621ec876727c28c81356726b82ffd55aa9c0613b3bf0",
+      "lf_sha256": "016add09e9e244b94bd2621ec876727c28c81356726b82ffd55aa9c0613b3bf0"
+    },
+    "013_loan_dimension.sql": {
+      "sha256": "5e4d2c13e8890f25feb9e27ab8d995de14bad5bc4f2417d22cef6db2210d8652",
+      "lf_sha256": "5e4d2c13e8890f25feb9e27ab8d995de14bad5bc4f2417d22cef6db2210d8652"
+    },
+    "014_dq_rule_dimension.sql": {
+      "sha256": "a0c99b01622c96dde694084ce1ff4973e09c9caef558dc50929badf1a1b42a60",
+      "lf_sha256": "dd6ae483f2f2083276db7b3f6060f06fd99b46eeecac152af8a5dd9a1546dc1f"
+    },
+    "015_indicator_dimension.sql": {
+      "sha256": "1828a444f34bdcb13168cc9153e678560938379a841179376ace7f056930ee5b",
+      "lf_sha256": "b09a6514c2a17421ec3d28f767ee3d5f4e8c54851f2f37bd02c128b37b41a945"
+    },
+    "016_fx_rate_fact.sql": {
+      "sha256": "125f2ec0933e1e092ecffbc135f3aa5376485aff6ca5e56418da667c958baacd",
+      "lf_sha256": "4b96ed0121a8fd9b80ca23eb5debd617401e9dc6590b196d366761b127f02374"
+    },
+    "017_account_balance_fact.sql": {
+      "sha256": "2fe1076ee9689e192c975fa1426b8fe9ca308ed4a46b7e8c213b68da1de05526",
+      "lf_sha256": "25dbb34f31661ad55eaa0086a722d9719b108a12ad521f23e8ec2198c12326b5"
+    },
+    "018_transaction_fact.sql": {
+      "sha256": "f486436b6e360dc22e25f983933097420c89120287b9a281a710dc9b3527fdc4",
+      "lf_sha256": "38ed1d7ba3b0f27c36764d4a43a8e642d56188e7c3bbe94ca217b58794dcde53"
+    },
+    "019_transaction_nonnegative_amount.sql": {
+      "sha256": "21745e3f72c81ad7658ec1e7c3977b4723e36572c89c3582212fac716f2db581",
+      "lf_sha256": "21745e3f72c81ad7658ec1e7c3977b4723e36572c89c3582212fac716f2db581"
+    },
+    "020_loan_monthly_fact.sql": {
+      "sha256": "448895ac2cfc4a77024420366db62e1216a026e5355254f0060eee8810a6de6e",
+      "lf_sha256": "448895ac2cfc4a77024420366db62e1216a026e5355254f0060eee8810a6de6e"
+    },
+    "021_loan_payment_allocation_fact.sql": {
+      "sha256": "f234b1adf307fabee6dd503534dbe89e68ee42edef558ba2f48b11c008f1efb9",
+      "lf_sha256": "f234b1adf307fabee6dd503534dbe89e68ee42edef558ba2f48b11c008f1efb9"
+    },
+    "022_loan_allocation_total_precision.sql": {
+      "sha256": "54afb53d59594fba7f468b9a81fd0d8efba9af56386a7392771195a072b1e336",
+      "lf_sha256": "54afb53d59594fba7f468b9a81fd0d8efba9af56386a7392771195a072b1e336"
+    },
+    "023_external_indicator_fact.sql": {
+      "sha256": "00fb4cdbb4a010ce87c9783e52ff2afad8ec41ff18efe5f438774f0c21ed9628",
+      "lf_sha256": "00fb4cdbb4a010ce87c9783e52ff2afad8ec41ff18efe5f438774f0c21ed9628"
+    },
+    "024_data_quality_result_fact.sql": {
+      "sha256": "4db309f5ff82c06e03bdb1f2657e1867fa512c88a1f7300115f75a1983240405",
+      "lf_sha256": "4db309f5ff82c06e03bdb1f2657e1867fa512c88a1f7300115f75a1983240405"
+    },
+    "025_data_quality_severity_policy.sql": {
+      "sha256": "5423648e3f11dd5c1c567e4113d81382d63ad62d7df4f6545ed6a990615fb619",
+      "lf_sha256": "5423648e3f11dd5c1c567e4113d81382d63ad62d7df4f6545ed6a990615fb619"
+    },
+    "026_payment_reconciliation.sql": {
+      "sha256": "e2734513ace668501890a17073ee92c86cdc12d9e242d39c1d3e9bea7e1169ac",
+      "lf_sha256": "9a7b775b5cb9bd50e8fa3705dc8199e36123c280c7160feb7987f7a2f4c73f98"
+    },
+    "027_account_balance_reconciliation.sql": {
+      "sha256": "5a597c2df07523edb7af6dc9f8f206539971a2d56d950eeb007dd478f94f5e08",
+      "lf_sha256": "50081a722f05bd6cfe94aacfaedbf45b32939acd1740e19db815b98b10ffb71a"
+    },
+    "028_transaction_reconciliation.sql": {
+      "sha256": "fd8d9abe2b268eb902dcd80ebb6e5869c133cf322ecc1339b0bdd74f49be1890",
+      "lf_sha256": "cde611e3c021640be1ffae2e91dac9ddc54e1e846ab0bfcd521fa9b219ff3ac6"
+    },
+    "029_loan_principal_reconciliation.sql": {
+      "sha256": "26f480f3bed335a413f8ad45b71627b4f59a703b64fa24e125907d3229c9b010",
+      "lf_sha256": "275e06b86e66e598dacf41c0f307a75e572000b8fa3091e77475788190c84c00"
+    },
+    "030_publish_decision.sql": {
+      "sha256": "2ee14855a35d8c7bc860c1ec14fa92714723041444262df9db85677384678c10",
+      "lf_sha256": "a135537b29757d9e2e28527626b11f1c9471bc73c3e2e9100a0e802420720810"
+    },
+    "031_sector_publication_pointer.sql": {
+      "sha256": "4399c51b9f779c2a5648a1bc0c0c076bd089585e5867efc0a6499d76ded88f7e",
+      "lf_sha256": "81cb0c2b87cd961c34afe343d464fb6e3ae2151697ff9230367fd69db9688f91"
+    },
+    "032_channel_publication_pointer.sql": {
+      "sha256": "9ce185bffcf41e1cbe491faa09f2c471069823e06841743fa5a32cbcb90e944b",
+      "lf_sha256": "04e8fb136f7e31e87571a60a89d13b04fd267513c4c7389e68495a07a775c7eb"
+    },
+    "033_customer_activity_publication_pointer.sql": {
+      "sha256": "36429bc273666b155099984c5242437db424484ebdcf6e820152bef69c7f23a6",
+      "lf_sha256": "c0c88ff635b3ca87faa8ca929611477ef13613cc37fdbc5bfc9bc6e7e81a09c0"
+    },
+    "034_portfolio_publication_pointer.sql": {
+      "sha256": "8354b161ba7673371582eb1f954bdaf4af78cd9e234420cf17cc30f5b9b8ef34",
+      "lf_sha256": "186afb61d92350e8207fb5ba988a82d8fa35663c0699218792e213fd350793a0"
+    },
+    "035_executive_publication_pointer.sql": {
+      "sha256": "e1965b40c29291cd6d7d75cfe386c3e6b67bb6655f279c9004cf90eb5c8f5721",
+      "lf_sha256": "2952c9eefc7ed10ce64cc54283f13fb170d4794f3593a8affdc08ae5b37da768"
+    },
+    "036_branch_publication_pointer.sql": {
+      "sha256": "c545ab88b058f7dde0b4d9dc39fc3ed9619ee81cc5db335635637ed496e28477",
+      "lf_sha256": "c72a473b2fb6de5b52d08e97941e5a9ee8766aa0791908015f6072595818b250"
+    },
+    "037_executive_trusted_deposits.sql": {
+      "sha256": "2d881ba9b1374a91c7cd82f8f6e15b906dd15a346960ba6f88388a52424115be",
+      "lf_sha256": "ad80fd46a6770427bacedd978e889b2d6a62460c7e6bb6ba4cfa66427263aeca"
+    },
+    "038_executive_trusted_loans.sql": {
+      "sha256": "a7642289cb870e36ce95f48176a1e1f95b34e5141fbeee5f44366eb082b7c844",
+      "lf_sha256": "10a05c91eafe7fd731d98bb03ed99b32389032a43f754ece53fc14619c2c086b"
+    },
+    "039_executive_trusted_par30.sql": {
+      "sha256": "cbc19ed760c6198511c576120e8a4e7aa5178013fe987dae2ace2eb86c7dfbc6",
+      "lf_sha256": "7b4fb3fba62a6b9496be00c7159dbcd726fd8b608718b69b09fd1397ffacdd2d"
+    },
+    "040_executive_trusted_npl.sql": {
+      "sha256": "7a0affcc752fd49d8e4bf0c7f7b451f4fe1a5af2ea310e6cf37e3fa6546d0ac6",
+      "lf_sha256": "08fb1b8a4be9d5584486d4735dd27166fdc0ffb9c85eda1dba2a1f63cf75a93a"
+    },
+    "041_customer_activity_trusted_kpi.sql": {
+      "sha256": "29738c3a65528805cca15551d8dbdef8b2a9e4ceb31e2997a53136c0a1723a5a",
+      "lf_sha256": "b0490bb0cc18b35c309d13afbbbcb685e6d127f88ffc84c727353fa2f40f31e4"
+    },
+    "042_channel_trusted_kpi.sql": {
+      "sha256": "d7ecad6a266b3f3132fdbc5b75464512445dfcb996de9ed4bb3bc27ff528a9f5",
+      "lf_sha256": "45f7dce0affb44e611bc63e45c9c48a018db2134e7071d16146329c738136bcf"
+    },
+    "043_executive_trusted_balance_growth.sql": {
+      "sha256": "ed1b517a39f0157407087577ab47b2c00606b496f3497156f7339555f565b266",
+      "lf_sha256": "0cb093c2aee49fa93a350e9425c14df64bd15bc68e10ca4ece916900ebb34a05"
+    },
+    "044_channel_trusted_transaction_amount.sql": {
+      "sha256": "3fd39296692a2361eede136f9388b0e91818131b9995e1fe461e47b050a59c50",
+      "lf_sha256": "15d93a68f8dfec7199aa84c33baa74d93c0ca5dd769f621888a9c9b4218729d5"
+    },
+    "045_branch_trusted_financials.sql": {
+      "sha256": "992378446983baa1f9f72ccbbaaf92fb939b4f4851b358f7626f34fc5bb638cb",
+      "lf_sha256": "cec59956fd362cdcfa39e2a262f966231ffb955d7c854d47cd0bf2c9cdf64c92"
+    },
+    "046_portfolio_trusted_quality.sql": {
+      "sha256": "4c7607c7d242f353bbab6836484a81ade9278f4330524bf31f67bbb390a5d57e",
+      "lf_sha256": "1016a34ea5832f64ca07cff5fbcf79056c6c36b9a64acd417411dc344d043a75"
+    },
+    "047_sector_trusted_observations.sql": {
+      "sha256": "53b36a2536c23a8948f4c846ceb9ad2882cc24a20209e272792006289e781820",
+      "lf_sha256": "81c50aa6db234a4ecd0e4cca93288d1d028cb77bcdbc4149fd8214454cd290a9"
+    }
+  }
+}

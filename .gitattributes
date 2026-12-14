@@ -18,3 +18,5 @@
 /sql/migrations/023_external_indicator_fact.sql text eol=lf
 /sql/migrations/024_data_quality_result_fact.sql text eol=lf
 /sql/migrations/025_data_quality_severity_policy.sql text eol=lf
+# Preserve exact published bytes for all SQL migrations across Windows and Linux.
+/sql/migrations/*.sql -text
